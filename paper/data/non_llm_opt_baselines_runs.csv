@@ -1,0 +1,7 @@
+dataset,method,run_index,t0_macro_f1,mean_macro_f1,best_macro_f1,final_macro_f1
+credit,random_search,1,0.924,0.9231133333333333,0.9269,0.9218
+credit,random_search,2,0.924,0.9242,0.9273,0.9219
+credit,random_search,3,0.924,0.9261800000000001,0.9289,0.9266
+ecg,random_search,1,0.5717,0.6039733333333334,0.6359,0.5657
+ecg,random_search,2,0.5717,0.6027333333333333,0.6195,0.6058
+ecg,random_search,3,0.5717,0.6071266666666667,0.6309,0.6105

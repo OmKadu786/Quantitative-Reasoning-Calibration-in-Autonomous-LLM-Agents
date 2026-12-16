@@ -1,0 +1,35 @@
+\begin{table*}[t]
+\centering
+\caption{\textbf{Stratified run-level permutation tests across all 6 model$\times$dataset strata ($N=18$ independent runs per condition; 50,000 within-stratum permutations).} Each cell reports mean stratified difference $\Delta$ with 95\% stratified run-bootstrap CI, two-sided permutation $p$-value, and strata counts (decreased/increased out of 6). Bold denotes $p < 0.05$. C1$\rightarrow$C2 improves novel-step calibration while shrinking exploration; C2$\rightarrow$C3 triggers configuration recycling (+13.7pp) with \textit{zero} novel-step calibration gain (novel MACE worsens, $p=0.005$).}
+\label{tab:stratified_tests}
+\setlength{\tabcolsep}{4.5pt}
+\renewcommand{\arraystretch}{1.12}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccc}
+\toprule
+\textbf{Metric} & \textbf{C1 $\rightarrow$ C2 (Audit Notice)} & \textbf{C2 $\rightarrow$ C3 (+Feedback)} & \textbf{C1 $\rightarrow$ C3 (Combined)} \\
+\midrule
+\multicolumn{4}{l}{\textit{\textbf{Calibration (All Steps)}}} \\
+Overconfidence (1-sided, $\downarrow$) & \textbf{-10.9pp [-13.8, -8.2]} ($p<.001$; 6/0) & \textbf{-2.8pp [-4.6, -1.0]} ($p=0.019$; 5/1) & \textbf{-13.8pp [-16.4, -11.3]} ($p<.001$; 6/0) \\
+Two-Sided Coverage ($\uparrow$) & \textbf{+12.0pp [+9.0, +15.1]} ($p<.001$; 0/6) & \textbf{+3.1pp [+1.3, +4.9]} ($p=0.014$; 1/5) & \textbf{+15.1pp [+12.2, +18.1]} ($p<.001$; 0/6) \\
+MACE ($\downarrow$) & \textbf{-0.0037 [-0.0052, -0.0023]} ($p<.001$; 5/1) & -0.0002 [-0.0009, +0.0005] ($p=0.744$; 4/2) & \textbf{-0.0039 [-0.0053, -0.0025]} ($p=0.001$; 5/1) \\
+RMACE ($\downarrow$) & \textbf{-0.439 [-0.683, -0.205]} ($p=0.005$; 6/0) & -0.161 [-0.327, -0.000] ($p=0.149$; 4/2) & \textbf{-0.601 [-0.815, -0.403]} ($p<.001$; 5/1) \\
+Interval Width / Sharpness & +0.0047 [+0.0016, +0.0077] ($p=0.177$; 2/4) & -0.0015 [-0.0043, +0.0013] ($p=0.562$; 3/3) & +0.0031 [+0.0010, +0.0052] ($p=0.238$; 2/4) \\
+Winkler-90 $S_{0.10}$ ($\downarrow$) & \textbf{-0.0326 [-0.0509, -0.0165]} ($p=0.004$; 5/1) & -0.0084 [-0.0148, -0.0021] ($p=0.063$; 4/2) & \textbf{-0.0410 [-0.0592, -0.0252]} ($p=0.001$; 5/1) \\
+\midrule
+\multicolumn{4}{l}{\textit{\textbf{Downstream Optimization}}} \\
+Mean Macro F1 ($\uparrow$) & \textbf{-0.0061 [-0.0084, -0.0038]} ($p<.001$; 6/0) & -0.0018 [-0.0046, +0.0007] ($p=0.291$; 5/1) & \textbf{-0.0079 [-0.0109, -0.0050]} ($p<.001$; 5/1) \\
+Best-of-Run Macro F1 ($\uparrow$) & \textbf{-0.0064 [-0.0090, -0.0039]} ($p<.001$; 6/0) & -0.0029 [-0.0058, -0.0002] ($p=0.163$; 4/2) & \textbf{-0.0092 [-0.0126, -0.0061]} ($p<.001$; 6/0) \\
+\midrule
+\multicolumn{4}{l}{\textit{\textbf{Mechanism \& Novel-Only Audit}}} \\
+Param. Step Norm $\|\Delta \theta_t\|$ & \textbf{-0.0316 [-0.0546, -0.0096]} ($p=0.018$; 6/0) & +0.0072 [-0.0109, +0.0249] ($p=0.533$; 3/3) & -0.0244 [-0.0453, -0.0042] ($p=0.076$; 5/1) \\
+Param. Dist. from $t_0$ $\|\theta_t - \theta_0\|$ & \textbf{-0.229 [-0.353, -0.105]} ($p=0.014$; 5/1) & -0.0125 [-0.1789, +0.1583] ($p=0.900$; 3/3) & \textbf{-0.242 [-0.412, -0.062]} ($p=0.036$; 5/1) \\
+Config. Recycling Rate & +6.7pp [-0.7, +14.4] ($p=0.182$; 1/5) & \textbf{+13.7pp [+7.8, +19.3]} ($p=0.004$; 2/4) & \textbf{+20.4pp [+15.2, +25.9]} ($p<.001$; 0/5) \\
+Novel-Only Overconfidence ($\downarrow$) & \textbf{-12.4pp [-15.8, -9.1]} ($p<.001$; 6/0) & -0.4pp [-2.6, +1.9] ($p=0.762$; 3/3) & \textbf{-12.8pp [-16.1, -9.8]} ($p<.001$; 6/0) \\
+Novel-Only MACE ($\downarrow$) & \textbf{-0.0022 [-0.0038, -0.0004]} ($p=0.048$; 4/2) & \textbf{+0.0030 [+0.0013, +0.0045]} ($p=0.005$; 1/5) & +0.0008 [-0.0002, +0.0018] ($p=0.255$; 3/3) \\
+Novel-Only Winkler-90 ($\downarrow$) & \textbf{-0.0212 [-0.0360, -0.0067]} ($p=0.035$; 5/1) & +0.0096 [-0.0021, +0.0201] ($p=0.167$; 1/5) & -0.0116 [-0.0238, -0.0008] ($p=0.152$; 5/1) \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

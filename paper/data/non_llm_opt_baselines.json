@@ -1,0 +1,2832 @@
+{
+  "credit": [
+    {
+      "run_index": 1,
+      "t0_macro_f1": 0.924,
+      "trajectory": [
+        {
+          "iteration": 1,
+          "params": {
+            "scale_pos_weight": 2.154,
+            "decision_threshold": 0.308,
+            "min_child_weight": 1.925,
+            "max_depth": 7,
+            "learning_rate": 0.1079
+          },
+          "3seed_means": {
+            "macro_f1": 0.9259,
+            "recall_fraud": 0.7928,
+            "precision_fraud": 0.9215,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0096,
+            "recall_fraud": 0.0337,
+            "precision_fraud": 0.0046,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 2,
+          "params": {
+            "scale_pos_weight": 3.974,
+            "decision_threshold": 0.515,
+            "min_child_weight": 2.582,
+            "max_depth": 7,
+            "learning_rate": 0.0822
+          },
+          "3seed_means": {
+            "macro_f1": 0.9253,
+            "recall_fraud": 0.786,
+            "precision_fraud": 0.9283,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0111,
+            "recall_fraud": 0.0375,
+            "precision_fraud": 0.0103,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 3,
+          "params": {
+            "scale_pos_weight": 2.137,
+            "decision_threshold": 0.353,
+            "min_child_weight": 2.503,
+            "max_depth": 6,
+            "learning_rate": 0.1499
+          },
+          "3seed_means": {
+            "macro_f1": 0.9249,
+            "recall_fraud": 0.786,
+            "precision_fraud": 0.9261,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0066,
+            "recall_fraud": 0.0272,
+            "precision_fraud": 0.011,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 4,
+          "params": {
+            "scale_pos_weight": 3.058,
+            "decision_threshold": 0.535,
+            "min_child_weight": 1.406,
+            "max_depth": 10,
+            "learning_rate": 0.0721
+          },
+          "3seed_means": {
+            "macro_f1": 0.9237,
+            "recall_fraud": 0.7725,
+            "precision_fraud": 0.9397,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0104,
+            "recall_fraud": 0.0337,
+            "precision_fraud": 0.0074,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0001
+          }
+        },
+        {
+          "iteration": 5,
+          "params": {
+            "scale_pos_weight": 3.852,
+            "decision_threshold": 0.536,
+            "min_child_weight": 1.776,
+            "max_depth": 10,
+            "learning_rate": 0.0941
+          },
+          "3seed_means": {
+            "macro_f1": 0.924,
+            "recall_fraud": 0.777,
+            "precision_fraud": 0.935,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0116,
+            "recall_fraud": 0.0398,
+            "precision_fraud": 0.0047,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0001
+          }
+        },
+        {
+          "iteration": 6,
+          "params": {
+            "scale_pos_weight": 0.984,
+            "decision_threshold": 0.452,
+            "min_child_weight": 2.964,
+            "max_depth": 6,
+            "learning_rate": 0.085
+          },
+          "3seed_means": {
+            "macro_f1": 0.9226,
+            "recall_fraud": 0.7725,
+            "precision_fraud": 0.9352,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0088,
+            "recall_fraud": 0.0359,
+            "precision_fraud": 0.0097,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0001
+          }
+        },
+        {
+          "iteration": 7,
+          "params": {
+            "scale_pos_weight": 3.642,
+            "decision_threshold": 0.484,
+            "min_child_weight": 2.525,
+            "max_depth": 10,
+            "learning_rate": 0.1486
+          },
+          "3seed_means": {
+            "macro_f1": 0.9255,
+            "recall_fraud": 0.7815,
+            "precision_fraud": 0.9352,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0097,
+            "recall_fraud": 0.0314,
+            "precision_fraud": 0.0024,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 8,
+          "params": {
+            "scale_pos_weight": 1.196,
+            "decision_threshold": 0.469,
+            "min_child_weight": 1.554,
+            "max_depth": 5,
+            "learning_rate": 0.1437
+          },
+          "3seed_means": {
+            "macro_f1": 0.9228,
+            "recall_fraud": 0.768,
+            "precision_fraud": 0.9423,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0101,
+            "recall_fraud": 0.0333,
+            "precision_fraud": 0.0166,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0001
+          }
+        },
+        {
+          "iteration": 9,
+          "params": {
+            "scale_pos_weight": 4.49,
+            "decision_threshold": 0.356,
+            "min_child_weight": 2.423,
+            "max_depth": 9,
+            "learning_rate": 0.079
+          },
+          "3seed_means": {
+            "macro_f1": 0.9242,
+            "recall_fraud": 0.7928,
+            "precision_fraud": 0.9142,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0112,
+            "recall_fraud": 0.0367,
+            "precision_fraud": 0.0066,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 10,
+          "params": {
+            "scale_pos_weight": 3.163,
+            "decision_threshold": 0.466,
+            "min_child_weight": 2.642,
+            "max_depth": 6,
+            "learning_rate": 0.1232
+          },
+          "3seed_means": {
+            "macro_f1": 0.926,
+            "recall_fraud": 0.7883,
+            "precision_fraud": 0.9283,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0097,
+            "recall_fraud": 0.0314,
+            "precision_fraud": 0.0026,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 11,
+          "params": {
+            "scale_pos_weight": 1.0,
+            "decision_threshold": 0.409,
+            "min_child_weight": 0.387,
+            "max_depth": 7,
+            "learning_rate": 0.0848
+          },
+          "3seed_means": {
+            "macro_f1": 0.915,
+            "recall_fraud": 0.75,
+            "precision_fraud": 0.9303,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0059,
+            "recall_fraud": 0.022,
+            "precision_fraud": 0.0059,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 12,
+          "params": {
+            "scale_pos_weight": 2.264,
+            "decision_threshold": 0.466,
+            "min_child_weight": 0.936,
+            "max_depth": 8,
+            "learning_rate": 0.0863
+          },
+          "3seed_means": {
+            "macro_f1": 0.9219,
+            "recall_fraud": 0.7703,
+            "precision_fraud": 0.9343,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.012,
+            "recall_fraud": 0.0362,
+            "precision_fraud": 0.008,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0001
+          }
+        },
+        {
+          "iteration": 13,
+          "params": {
+            "scale_pos_weight": 3.908,
+            "decision_threshold": 0.38,
+            "min_child_weight": 0.596,
+            "max_depth": 5,
+            "learning_rate": 0.1281
+          },
+          "3seed_means": {
+            "macro_f1": 0.9269,
+            "recall_fraud": 0.7995,
+            "precision_fraud": 0.9176,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0085,
+            "recall_fraud": 0.0337,
+            "precision_fraud": 0.0061,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 14,
+          "params": {
+            "scale_pos_weight": 4.19,
+            "decision_threshold": 0.356,
+            "min_child_weight": 2.372,
+            "max_depth": 5,
+            "learning_rate": 0.0637
+          },
+          "3seed_means": {
+            "macro_f1": 0.9162,
+            "recall_fraud": 0.7928,
+            "precision_fraud": 0.8774,
+            "recall_normal": 0.9998,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0136,
+            "recall_fraud": 0.0367,
+            "precision_fraud": 0.0157,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 15,
+          "params": {
+            "scale_pos_weight": 2.252,
+            "decision_threshold": 0.203,
+            "min_child_weight": 1.668,
+            "max_depth": 5,
+            "learning_rate": 0.1257
+          },
+          "3seed_means": {
+            "macro_f1": 0.9218,
+            "recall_fraud": 0.8108,
+            "precision_fraud": 0.88,
+            "recall_normal": 0.9998,
+            "precision_normal": 0.9997
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0103,
+            "recall_fraud": 0.0307,
+            "precision_fraud": 0.0108,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "run_index": 2,
+      "t0_macro_f1": 0.924,
+      "trajectory": [
+        {
+          "iteration": 1,
+          "params": {
+            "scale_pos_weight": 4.999,
+            "decision_threshold": 0.325,
+            "min_child_weight": 2.966,
+            "max_depth": 7,
+            "learning_rate": 0.1011
+          },
+          "3seed_means": {
+            "macro_f1": 0.9272,
+            "recall_fraud": 0.8041,
+            "precision_fraud": 0.9135,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0072,
+            "recall_fraud": 0.0336,
+            "precision_fraud": 0.0096,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 2,
+          "params": {
+            "scale_pos_weight": 2.323,
+            "decision_threshold": 0.301,
+            "min_child_weight": 0.947,
+            "max_depth": 10,
+            "learning_rate": 0.1057
+          },
+          "3seed_means": {
+            "macro_f1": 0.9258,
+            "recall_fraud": 0.786,
+            "precision_fraud": 0.9304,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0121,
+            "recall_fraud": 0.0367,
+            "precision_fraud": 0.0064,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 3,
+          "params": {
+            "scale_pos_weight": 3.473,
+            "decision_threshold": 0.321,
+            "min_child_weight": 1.643,
+            "max_depth": 9,
+            "learning_rate": 0.1013
+          },
+          "3seed_means": {
+            "macro_f1": 0.9273,
+            "recall_fraud": 0.7928,
+            "precision_fraud": 0.9286,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0121,
+            "recall_fraud": 0.0391,
+            "precision_fraud": 0.0032,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 4,
+          "params": {
+            "scale_pos_weight": 3.129,
+            "decision_threshold": 0.259,
+            "min_child_weight": 1.984,
+            "max_depth": 6,
+            "learning_rate": 0.0694
+          },
+          "3seed_means": {
+            "macro_f1": 0.9243,
+            "recall_fraud": 0.8108,
+            "precision_fraud": 0.8914,
+            "recall_normal": 0.9998,
+            "precision_normal": 0.9997
+          },
+          "3seed_stds": {
+            "macro_f1": 0.01,
+            "recall_fraud": 0.0276,
+            "precision_fraud": 0.0207,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 5,
+          "params": {
+            "scale_pos_weight": 4.509,
+            "decision_threshold": 0.323,
+            "min_child_weight": 2.308,
+            "max_depth": 6,
+            "learning_rate": 0.1406
+          },
+          "3seed_means": {
+            "macro_f1": 0.9267,
+            "recall_fraud": 0.8041,
+            "precision_fraud": 0.9118,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0065,
+            "recall_fraud": 0.0362,
+            "precision_fraud": 0.0174,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 6,
+          "params": {
+            "scale_pos_weight": 3.2,
+            "decision_threshold": 0.42,
+            "min_child_weight": 1.262,
+            "max_depth": 10,
+            "learning_rate": 0.0527
+          },
+          "3seed_means": {
+            "macro_f1": 0.9239,
+            "recall_fraud": 0.7815,
+            "precision_fraud": 0.9278,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0104,
+            "recall_fraud": 0.0333,
+            "precision_fraud": 0.0109,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 7,
+          "params": {
+            "scale_pos_weight": 1.648,
+            "decision_threshold": 0.234,
+            "min_child_weight": 2.883,
+            "max_depth": 6,
+            "learning_rate": 0.0525
+          },
+          "3seed_means": {
+            "macro_f1": 0.9144,
+            "recall_fraud": 0.7995,
+            "precision_fraud": 0.8617,
+            "recall_normal": 0.9998,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0106,
+            "recall_fraud": 0.0337,
+            "precision_fraud": 0.0143,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 8,
+          "params": {
+            "scale_pos_weight": 1.95,
+            "decision_threshold": 0.461,
+            "min_child_weight": 1.338,
+            "max_depth": 8,
+            "learning_rate": 0.1412
+          },
+          "3seed_means": {
+            "macro_f1": 0.9235,
+            "recall_fraud": 0.7703,
+            "precision_fraud": 0.942,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.012,
+            "recall_fraud": 0.0362,
+            "precision_fraud": 0.008,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0001
+          }
+        },
+        {
+          "iteration": 9,
+          "params": {
+            "scale_pos_weight": 2.676,
+            "decision_threshold": 0.469,
+            "min_child_weight": 0.622,
+            "max_depth": 9,
+            "learning_rate": 0.0741
+          },
+          "3seed_means": {
+            "macro_f1": 0.925,
+            "recall_fraud": 0.777,
+            "precision_fraud": 0.9403,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0114,
+            "recall_fraud": 0.0398,
+            "precision_fraud": 0.0122,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0001
+          }
+        },
+        {
+          "iteration": 10,
+          "params": {
+            "scale_pos_weight": 4.452,
+            "decision_threshold": 0.456,
+            "min_child_weight": 2.445,
+            "max_depth": 6,
+            "learning_rate": 0.1085
+          },
+          "3seed_means": {
+            "macro_f1": 0.9263,
+            "recall_fraud": 0.7928,
+            "precision_fraud": 0.924,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0097,
+            "recall_fraud": 0.0367,
+            "precision_fraud": 0.0035,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 11,
+          "params": {
+            "scale_pos_weight": 1.003,
+            "decision_threshold": 0.443,
+            "min_child_weight": 2.189,
+            "max_depth": 10,
+            "learning_rate": 0.1259
+          },
+          "3seed_means": {
+            "macro_f1": 0.9225,
+            "recall_fraud": 0.7703,
+            "precision_fraud": 0.937,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0104,
+            "recall_fraud": 0.0307,
+            "precision_fraud": 0.0131,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0001
+          }
+        },
+        {
+          "iteration": 12,
+          "params": {
+            "scale_pos_weight": 3.849,
+            "decision_threshold": 0.527,
+            "min_child_weight": 1.588,
+            "max_depth": 8,
+            "learning_rate": 0.1012
+          },
+          "3seed_means": {
+            "macro_f1": 0.9232,
+            "recall_fraud": 0.7748,
+            "precision_fraud": 0.9349,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0118,
+            "recall_fraud": 0.0407,
+            "precision_fraud": 0.0045,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0001
+          }
+        },
+        {
+          "iteration": 13,
+          "params": {
+            "scale_pos_weight": 2.248,
+            "decision_threshold": 0.497,
+            "min_child_weight": 1.977,
+            "max_depth": 7,
+            "learning_rate": 0.0991
+          },
+          "3seed_means": {
+            "macro_f1": 0.9241,
+            "recall_fraud": 0.777,
+            "precision_fraud": 0.9349,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0085,
+            "recall_fraud": 0.0253,
+            "precision_fraud": 0.0072,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 14,
+          "params": {
+            "scale_pos_weight": 1.055,
+            "decision_threshold": 0.285,
+            "min_child_weight": 0.784,
+            "max_depth": 8,
+            "learning_rate": 0.1291
+          },
+          "3seed_means": {
+            "macro_f1": 0.9269,
+            "recall_fraud": 0.786,
+            "precision_fraud": 0.9357,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0084,
+            "recall_fraud": 0.0272,
+            "precision_fraud": 0.0064,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 15,
+          "params": {
+            "scale_pos_weight": 4.327,
+            "decision_threshold": 0.535,
+            "min_child_weight": 1.843,
+            "max_depth": 6,
+            "learning_rate": 0.0639
+          },
+          "3seed_means": {
+            "macro_f1": 0.9219,
+            "recall_fraud": 0.777,
+            "precision_fraud": 0.9249,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0104,
+            "recall_fraud": 0.0345,
+            "precision_fraud": 0.007,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        }
+      ]
+    },
+    {
+      "run_index": 3,
+      "t0_macro_f1": 0.924,
+      "trajectory": [
+        {
+          "iteration": 1,
+          "params": {
+            "scale_pos_weight": 4.409,
+            "decision_threshold": 0.43,
+            "min_child_weight": 1.575,
+            "max_depth": 8,
+            "learning_rate": 0.1033
+          },
+          "3seed_means": {
+            "macro_f1": 0.9252,
+            "recall_fraud": 0.786,
+            "precision_fraud": 0.928,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0132,
+            "recall_fraud": 0.0429,
+            "precision_fraud": 0.0035,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 2,
+          "params": {
+            "scale_pos_weight": 3.521,
+            "decision_threshold": 0.395,
+            "min_child_weight": 0.403,
+            "max_depth": 8,
+            "learning_rate": 0.0908
+          },
+          "3seed_means": {
+            "macro_f1": 0.9281,
+            "recall_fraud": 0.7883,
+            "precision_fraud": 0.9385,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0098,
+            "recall_fraud": 0.0354,
+            "precision_fraud": 0.0081,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 3,
+          "params": {
+            "scale_pos_weight": 1.715,
+            "decision_threshold": 0.465,
+            "min_child_weight": 1.824,
+            "max_depth": 7,
+            "learning_rate": 0.0669
+          },
+          "3seed_means": {
+            "macro_f1": 0.9226,
+            "recall_fraud": 0.7725,
+            "precision_fraud": 0.935,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0092,
+            "recall_fraud": 0.0337,
+            "precision_fraud": 0.0108,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0001
+          }
+        },
+        {
+          "iteration": 4,
+          "params": {
+            "scale_pos_weight": 4.961,
+            "decision_threshold": 0.451,
+            "min_child_weight": 2.437,
+            "max_depth": 7,
+            "learning_rate": 0.1275
+          },
+          "3seed_means": {
+            "macro_f1": 0.9284,
+            "recall_fraud": 0.7928,
+            "precision_fraud": 0.9335,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.012,
+            "recall_fraud": 0.0375,
+            "precision_fraud": 0.0059,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 5,
+          "params": {
+            "scale_pos_weight": 4.046,
+            "decision_threshold": 0.329,
+            "min_child_weight": 0.303,
+            "max_depth": 7,
+            "learning_rate": 0.1313
+          },
+          "3seed_means": {
+            "macro_f1": 0.9286,
+            "recall_fraud": 0.7951,
+            "precision_fraud": 0.9312,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0115,
+            "recall_fraud": 0.035,
+            "precision_fraud": 0.0086,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 6,
+          "params": {
+            "scale_pos_weight": 1.619,
+            "decision_threshold": 0.365,
+            "min_child_weight": 2.728,
+            "max_depth": 7,
+            "learning_rate": 0.1396
+          },
+          "3seed_means": {
+            "macro_f1": 0.925,
+            "recall_fraud": 0.7815,
+            "precision_fraud": 0.9334,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0068,
+            "recall_fraud": 0.0304,
+            "precision_fraud": 0.0132,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 7,
+          "params": {
+            "scale_pos_weight": 2.556,
+            "decision_threshold": 0.271,
+            "min_child_weight": 0.997,
+            "max_depth": 5,
+            "learning_rate": 0.0985
+          },
+          "3seed_means": {
+            "macro_f1": 0.9272,
+            "recall_fraud": 0.7973,
+            "precision_fraud": 0.9218,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0118,
+            "recall_fraud": 0.0398,
+            "precision_fraud": 0.006,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 8,
+          "params": {
+            "scale_pos_weight": 3.872,
+            "decision_threshold": 0.445,
+            "min_child_weight": 1.345,
+            "max_depth": 8,
+            "learning_rate": 0.0903
+          },
+          "3seed_means": {
+            "macro_f1": 0.9257,
+            "recall_fraud": 0.786,
+            "precision_fraud": 0.9306,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0121,
+            "recall_fraud": 0.0391,
+            "precision_fraud": 0.0045,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 9,
+          "params": {
+            "scale_pos_weight": 4.749,
+            "decision_threshold": 0.536,
+            "min_child_weight": 2.034,
+            "max_depth": 9,
+            "learning_rate": 0.0988
+          },
+          "3seed_means": {
+            "macro_f1": 0.9223,
+            "recall_fraud": 0.7748,
+            "precision_fraud": 0.9297,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0108,
+            "recall_fraud": 0.0355,
+            "precision_fraud": 0.0038,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 10,
+          "params": {
+            "scale_pos_weight": 3.015,
+            "decision_threshold": 0.347,
+            "min_child_weight": 0.738,
+            "max_depth": 8,
+            "learning_rate": 0.1106
+          },
+          "3seed_means": {
+            "macro_f1": 0.9279,
+            "recall_fraud": 0.7928,
+            "precision_fraud": 0.9312,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0108,
+            "recall_fraud": 0.0367,
+            "precision_fraud": 0.0031,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 11,
+          "params": {
+            "scale_pos_weight": 3.164,
+            "decision_threshold": 0.288,
+            "min_child_weight": 1.23,
+            "max_depth": 7,
+            "learning_rate": 0.0984
+          },
+          "3seed_means": {
+            "macro_f1": 0.9289,
+            "recall_fraud": 0.8041,
+            "precision_fraud": 0.9199,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0102,
+            "recall_fraud": 0.0287,
+            "precision_fraud": 0.0109,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 12,
+          "params": {
+            "scale_pos_weight": 2.331,
+            "decision_threshold": 0.397,
+            "min_child_weight": 0.578,
+            "max_depth": 10,
+            "learning_rate": 0.1447
+          },
+          "3seed_means": {
+            "macro_f1": 0.9242,
+            "recall_fraud": 0.7793,
+            "precision_fraud": 0.9324,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0124,
+            "recall_fraud": 0.0391,
+            "precision_fraud": 0.005,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0001
+          }
+        },
+        {
+          "iteration": 13,
+          "params": {
+            "scale_pos_weight": 2.548,
+            "decision_threshold": 0.238,
+            "min_child_weight": 1.75,
+            "max_depth": 6,
+            "learning_rate": 0.0853
+          },
+          "3seed_means": {
+            "macro_f1": 0.9254,
+            "recall_fraud": 0.8063,
+            "precision_fraud": 0.9014,
+            "recall_normal": 0.9998,
+            "precision_normal": 0.9997
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0132,
+            "recall_fraud": 0.0367,
+            "precision_fraud": 0.0134,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0001
+          }
+        },
+        {
+          "iteration": 14,
+          "params": {
+            "scale_pos_weight": 4.423,
+            "decision_threshold": 0.359,
+            "min_child_weight": 0.826,
+            "max_depth": 8,
+            "learning_rate": 0.0833
+          },
+          "3seed_means": {
+            "macro_f1": 0.9266,
+            "recall_fraud": 0.7905,
+            "precision_fraud": 0.9284,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0122,
+            "recall_fraud": 0.0398,
+            "precision_fraud": 0.0033,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0
+          }
+        },
+        {
+          "iteration": 15,
+          "params": {
+            "scale_pos_weight": 1.504,
+            "decision_threshold": 0.386,
+            "min_child_weight": 0.703,
+            "max_depth": 6,
+            "learning_rate": 0.1241
+          },
+          "3seed_means": {
+            "macro_f1": 0.9266,
+            "recall_fraud": 0.7838,
+            "precision_fraud": 0.9378,
+            "recall_normal": 0.9999,
+            "precision_normal": 0.9996
+          },
+          "3seed_stds": {
+            "macro_f1": 0.0129,
+            "recall_fraud": 0.0386,
+            "precision_fraud": 0.0111,
+            "recall_normal": 0.0,
+            "precision_normal": 0.0001
+          }
+        }
+      ]
+    }
+  ],
+  "ecg": [
+    {
+      "run_index": 1,
+      "t0_macro_f1": 0.5717,
+      "trajectory": [
+        {
+          "iteration": 1,
+          "params": {
+            "shield_threshold": 0.497,
+            "v_weight": 1.309,
+            "s_weight": 4.045,
+            "f_weight": 2.137,
+            "v_prob_multiplier": 1.306,
+            "s_prob_multiplier": 4.023,
+            "f_prob_multiplier": 2.789
+          },
+          "3seed_means": {
+            "recall_F": 0.689,
+            "precision_F": 0.1468,
+            "recall_S": 0.3921,
+            "precision_S": 0.4757,
+            "recall_V": 0.8583,
+            "precision_V": 0.8555,
+            "recall_N": 0.9479,
+            "precision_N": 0.9726,
+            "macro_f1": 0.6219,
+            "macro_precision": 0.6126,
+            "macro_recall": 0.7218
+          },
+          "3seed_stds": {
+            "recall_F": 0.0537,
+            "precision_F": 0.0091,
+            "recall_S": 0.0666,
+            "precision_S": 0.0422,
+            "recall_V": 0.005,
+            "precision_V": 0.0098,
+            "recall_N": 0.0039,
+            "precision_N": 0.0023,
+            "macro_f1": 0.0124,
+            "macro_precision": 0.0113,
+            "macro_recall": 0.0232
+          }
+        },
+        {
+          "iteration": 2,
+          "params": {
+            "shield_threshold": 0.654,
+            "v_weight": 1.322,
+            "s_weight": 2.592,
+            "f_weight": 2.092,
+            "v_prob_multiplier": 1.473,
+            "s_prob_multiplier": 4.674,
+            "f_prob_multiplier": 2.998
+          },
+          "3seed_means": {
+            "recall_F": 0.7002,
+            "precision_F": 0.1445,
+            "recall_S": 0.3783,
+            "precision_S": 0.4831,
+            "recall_V": 0.87,
+            "precision_V": 0.8498,
+            "recall_N": 0.9472,
+            "precision_N": 0.9728,
+            "macro_f1": 0.6207,
+            "macro_precision": 0.6125,
+            "macro_recall": 0.7239
+          },
+          "3seed_stds": {
+            "recall_F": 0.0505,
+            "precision_F": 0.0031,
+            "recall_S": 0.0497,
+            "precision_S": 0.0372,
+            "recall_V": 0.0048,
+            "precision_V": 0.0062,
+            "recall_N": 0.0025,
+            "precision_N": 0.0019,
+            "macro_f1": 0.0117,
+            "macro_precision": 0.0104,
+            "macro_recall": 0.0196
+          }
+        },
+        {
+          "iteration": 3,
+          "params": {
+            "shield_threshold": 0.561,
+            "v_weight": 1.956,
+            "s_weight": 3.102,
+            "f_weight": 1.552,
+            "v_prob_multiplier": 1.409,
+            "s_prob_multiplier": 4.835,
+            "f_prob_multiplier": 2.065
+          },
+          "3seed_means": {
+            "recall_F": 0.6435,
+            "precision_F": 0.1568,
+            "recall_S": 0.3654,
+            "precision_S": 0.4569,
+            "recall_V": 0.8785,
+            "precision_V": 0.8308,
+            "recall_N": 0.9512,
+            "precision_N": 0.9733,
+            "macro_f1": 0.6184,
+            "macro_precision": 0.6045,
+            "macro_recall": 0.7097
+          },
+          "3seed_stds": {
+            "recall_F": 0.0535,
+            "precision_F": 0.0033,
+            "recall_S": 0.067,
+            "precision_S": 0.0512,
+            "recall_V": 0.0059,
+            "precision_V": 0.0062,
+            "recall_N": 0.0018,
+            "precision_N": 0.0026,
+            "macro_f1": 0.0178,
+            "macro_precision": 0.0155,
+            "macro_recall": 0.0231
+          }
+        },
+        {
+          "iteration": 4,
+          "params": {
+            "shield_threshold": 0.493,
+            "v_weight": 1.441,
+            "s_weight": 1.219,
+            "f_weight": 2.803,
+            "v_prob_multiplier": 1.591,
+            "s_prob_multiplier": 2.399,
+            "f_prob_multiplier": 2.321
+          },
+          "3seed_means": {
+            "recall_F": 0.6941,
+            "precision_F": 0.1496,
+            "recall_S": 0.2568,
+            "precision_S": 0.5242,
+            "recall_V": 0.892,
+            "precision_V": 0.808,
+            "recall_N": 0.9532,
+            "precision_N": 0.9708,
+            "macro_f1": 0.5996,
+            "macro_precision": 0.6131,
+            "macro_recall": 0.699
+          },
+          "3seed_stds": {
+            "recall_F": 0.0581,
+            "precision_F": 0.0049,
+            "recall_S": 0.068,
+            "precision_S": 0.0678,
+            "recall_V": 0.0019,
+            "precision_V": 0.0204,
+            "recall_N": 0.0047,
+            "precision_N": 0.0014,
+            "macro_f1": 0.0213,
+            "macro_precision": 0.0221,
+            "macro_recall": 0.0213
+          }
+        },
+        {
+          "iteration": 5,
+          "params": {
+            "shield_threshold": 0.643,
+            "v_weight": 1.827,
+            "s_weight": 1.39,
+            "f_weight": 3.466,
+            "v_prob_multiplier": 0.966,
+            "s_prob_multiplier": 4.074,
+            "f_prob_multiplier": 1.896
+          },
+          "3seed_means": {
+            "recall_F": 0.7139,
+            "precision_F": 0.1496,
+            "recall_S": 0.3658,
+            "precision_S": 0.5195,
+            "recall_V": 0.8645,
+            "precision_V": 0.8533,
+            "recall_N": 0.9511,
+            "precision_N": 0.9721,
+            "macro_f1": 0.6241,
+            "macro_precision": 0.6236,
+            "macro_recall": 0.7238
+          },
+          "3seed_stds": {
+            "recall_F": 0.0231,
+            "precision_F": 0.0028,
+            "recall_S": 0.0658,
+            "precision_S": 0.0541,
+            "recall_V": 0.0027,
+            "precision_V": 0.0041,
+            "recall_N": 0.0015,
+            "precision_N": 0.0025,
+            "macro_f1": 0.0163,
+            "macro_precision": 0.0142,
+            "macro_recall": 0.0215
+          }
+        },
+        {
+          "iteration": 6,
+          "params": {
+            "shield_threshold": 0.681,
+            "v_weight": 1.879,
+            "s_weight": 3.221,
+            "f_weight": 2.975,
+            "v_prob_multiplier": 1.129,
+            "s_prob_multiplier": 2.161,
+            "f_prob_multiplier": 2.082
+          },
+          "3seed_means": {
+            "recall_F": 0.6838,
+            "precision_F": 0.1504,
+            "recall_S": 0.2168,
+            "precision_S": 0.4318,
+            "recall_V": 0.881,
+            "precision_V": 0.8259,
+            "recall_N": 0.9535,
+            "precision_N": 0.9682,
+            "macro_f1": 0.587,
+            "macro_precision": 0.5941,
+            "macro_recall": 0.6838
+          },
+          "3seed_stds": {
+            "recall_F": 0.0426,
+            "precision_F": 0.0004,
+            "recall_S": 0.02,
+            "precision_S": 0.0169,
+            "recall_V": 0.0049,
+            "precision_V": 0.0037,
+            "recall_N": 0.0018,
+            "precision_N": 0.0008,
+            "macro_f1": 0.0058,
+            "macro_precision": 0.0051,
+            "macro_recall": 0.0108
+          }
+        },
+        {
+          "iteration": 7,
+          "params": {
+            "shield_threshold": 0.628,
+            "v_weight": 1.87,
+            "s_weight": 4.658,
+            "f_weight": 1.119,
+            "v_prob_multiplier": 1.319,
+            "s_prob_multiplier": 1.2,
+            "f_prob_multiplier": 2.2
+          },
+          "3seed_means": {
+            "recall_F": 0.6246,
+            "precision_F": 0.1578,
+            "recall_S": 0.1568,
+            "precision_S": 0.407,
+            "recall_V": 0.8922,
+            "precision_V": 0.8007,
+            "recall_N": 0.9587,
+            "precision_N": 0.9672,
+            "macro_f1": 0.5713,
+            "macro_precision": 0.5832,
+            "macro_recall": 0.6581
+          },
+          "3seed_stds": {
+            "recall_F": 0.0302,
+            "precision_F": 0.0019,
+            "recall_S": 0.0054,
+            "precision_S": 0.0076,
+            "recall_V": 0.0015,
+            "precision_V": 0.0087,
+            "recall_N": 0.0016,
+            "precision_N": 0.0007,
+            "macro_f1": 0.0019,
+            "macro_precision": 0.0034,
+            "macro_recall": 0.0068
+          }
+        },
+        {
+          "iteration": 8,
+          "params": {
+            "shield_threshold": 0.504,
+            "v_weight": 1.349,
+            "s_weight": 4.799,
+            "f_weight": 1.624,
+            "v_prob_multiplier": 1.154,
+            "s_prob_multiplier": 3.96,
+            "f_prob_multiplier": 1.981
+          },
+          "3seed_means": {
+            "recall_F": 0.6907,
+            "precision_F": 0.1598,
+            "recall_S": 0.3909,
+            "precision_S": 0.4596,
+            "recall_V": 0.8513,
+            "precision_V": 0.864,
+            "recall_N": 0.951,
+            "precision_N": 0.9721,
+            "macro_f1": 0.625,
+            "macro_precision": 0.6139,
+            "macro_recall": 0.721
+          },
+          "3seed_stds": {
+            "recall_F": 0.0256,
+            "precision_F": 0.0022,
+            "recall_S": 0.0555,
+            "precision_S": 0.0276,
+            "recall_V": 0.0043,
+            "precision_V": 0.0042,
+            "recall_N": 0.0014,
+            "precision_N": 0.0024,
+            "macro_f1": 0.0111,
+            "macro_precision": 0.0079,
+            "macro_recall": 0.0178
+          }
+        },
+        {
+          "iteration": 9,
+          "params": {
+            "shield_threshold": 0.438,
+            "v_weight": 1.101,
+            "s_weight": 4.904,
+            "f_weight": 3.018,
+            "v_prob_multiplier": 1.211,
+            "s_prob_multiplier": 4.087,
+            "f_prob_multiplier": 1.188
+          },
+          "3seed_means": {
+            "recall_F": 0.7122,
+            "precision_F": 0.1559,
+            "recall_S": 0.4627,
+            "precision_S": 0.4749,
+            "recall_V": 0.8505,
+            "precision_V": 0.8688,
+            "recall_N": 0.9467,
+            "precision_N": 0.9745,
+            "macro_f1": 0.6359,
+            "macro_precision": 0.6185,
+            "macro_recall": 0.743
+          },
+          "3seed_stds": {
+            "recall_F": 0.017,
+            "precision_F": 0.0054,
+            "recall_S": 0.0814,
+            "precision_S": 0.0432,
+            "recall_V": 0.0054,
+            "precision_V": 0.0045,
+            "recall_N": 0.0019,
+            "precision_N": 0.0034,
+            "macro_f1": 0.0149,
+            "macro_precision": 0.0109,
+            "macro_recall": 0.0235
+          }
+        },
+        {
+          "iteration": 10,
+          "params": {
+            "shield_threshold": 0.504,
+            "v_weight": 1.009,
+            "s_weight": 3.577,
+            "f_weight": 2.475,
+            "v_prob_multiplier": 1.43,
+            "s_prob_multiplier": 4.825,
+            "f_prob_multiplier": 1.707
+          },
+          "3seed_means": {
+            "recall_F": 0.707,
+            "precision_F": 0.16,
+            "recall_S": 0.3756,
+            "precision_S": 0.4393,
+            "recall_V": 0.849,
+            "precision_V": 0.8527,
+            "recall_N": 0.9493,
+            "precision_N": 0.9725,
+            "macro_f1": 0.619,
+            "macro_precision": 0.6061,
+            "macro_recall": 0.7202
+          },
+          "3seed_stds": {
+            "recall_F": 0.0211,
+            "precision_F": 0.0139,
+            "recall_S": 0.0689,
+            "precision_S": 0.0368,
+            "recall_V": 0.0068,
+            "precision_V": 0.0074,
+            "recall_N": 0.0044,
+            "precision_N": 0.002,
+            "macro_f1": 0.0113,
+            "macro_precision": 0.0096,
+            "macro_recall": 0.0178
+          }
+        },
+        {
+          "iteration": 11,
+          "params": {
+            "shield_threshold": 0.476,
+            "v_weight": 1.849,
+            "s_weight": 3.487,
+            "f_weight": 1.483,
+            "v_prob_multiplier": 1.216,
+            "s_prob_multiplier": 4.495,
+            "f_prob_multiplier": 2.469
+          },
+          "3seed_means": {
+            "recall_F": 0.64,
+            "precision_F": 0.1557,
+            "recall_S": 0.3647,
+            "precision_S": 0.4519,
+            "recall_V": 0.8699,
+            "precision_V": 0.8552,
+            "recall_N": 0.9521,
+            "precision_N": 0.9719,
+            "macro_f1": 0.6194,
+            "macro_precision": 0.6087,
+            "macro_recall": 0.7067
+          },
+          "3seed_stds": {
+            "recall_F": 0.043,
+            "precision_F": 0.0041,
+            "recall_S": 0.0602,
+            "precision_S": 0.0367,
+            "recall_V": 0.0039,
+            "precision_V": 0.0083,
+            "recall_N": 0.0024,
+            "precision_N": 0.0022,
+            "macro_f1": 0.0134,
+            "macro_precision": 0.0112,
+            "macro_recall": 0.0237
+          }
+        },
+        {
+          "iteration": 12,
+          "params": {
+            "shield_threshold": 0.557,
+            "v_weight": 1.333,
+            "s_weight": 5.016,
+            "f_weight": 1.483,
+            "v_prob_multiplier": 1.199,
+            "s_prob_multiplier": 3.558,
+            "f_prob_multiplier": 1.742
+          },
+          "3seed_means": {
+            "recall_F": 0.7011,
+            "precision_F": 0.1636,
+            "recall_S": 0.327,
+            "precision_S": 0.4341,
+            "recall_V": 0.8586,
+            "precision_V": 0.8679,
+            "recall_N": 0.9522,
+            "precision_N": 0.9696,
+            "macro_f1": 0.6154,
+            "macro_precision": 0.6088,
+            "macro_recall": 0.7097
+          },
+          "3seed_stds": {
+            "recall_F": 0.0477,
+            "precision_F": 0.0079,
+            "recall_S": 0.0292,
+            "precision_S": 0.0178,
+            "recall_V": 0.0061,
+            "precision_V": 0.0066,
+            "recall_N": 0.0028,
+            "precision_N": 0.0007,
+            "macro_f1": 0.0058,
+            "macro_precision": 0.0048,
+            "macro_recall": 0.0084
+          }
+        },
+        {
+          "iteration": 13,
+          "params": {
+            "shield_threshold": 0.564,
+            "v_weight": 1.157,
+            "s_weight": 4.455,
+            "f_weight": 3.008,
+            "v_prob_multiplier": 1.377,
+            "s_prob_multiplier": 1.5,
+            "f_prob_multiplier": 2.841
+          },
+          "3seed_means": {
+            "recall_F": 0.7517,
+            "precision_F": 0.1406,
+            "recall_S": 0.1914,
+            "precision_S": 0.4258,
+            "recall_V": 0.8728,
+            "precision_V": 0.8251,
+            "recall_N": 0.9484,
+            "precision_N": 0.9672,
+            "macro_f1": 0.5767,
+            "macro_precision": 0.5897,
+            "macro_recall": 0.6911
+          },
+          "3seed_stds": {
+            "recall_F": 0.0159,
+            "precision_F": 0.0023,
+            "recall_S": 0.019,
+            "precision_S": 0.0276,
+            "recall_V": 0.0011,
+            "precision_V": 0.0083,
+            "recall_N": 0.0006,
+            "precision_N": 0.0003,
+            "macro_f1": 0.0059,
+            "macro_precision": 0.0083,
+            "macro_recall": 0.0025
+          }
+        },
+        {
+          "iteration": 14,
+          "params": {
+            "shield_threshold": 0.655,
+            "v_weight": 1.95,
+            "s_weight": 1.038,
+            "f_weight": 2.971,
+            "v_prob_multiplier": 1.212,
+            "s_prob_multiplier": 1.017,
+            "f_prob_multiplier": 1.702
+          },
+          "3seed_means": {
+            "recall_F": 0.6091,
+            "precision_F": 0.1532,
+            "recall_S": 0.1207,
+            "precision_S": 0.4537,
+            "recall_V": 0.8975,
+            "precision_V": 0.7875,
+            "recall_N": 0.9613,
+            "precision_N": 0.9668,
+            "macro_f1": 0.5595,
+            "macro_precision": 0.5903,
+            "macro_recall": 0.6471
+          },
+          "3seed_stds": {
+            "recall_F": 0.0231,
+            "precision_F": 0.0051,
+            "recall_S": 0.0251,
+            "precision_S": 0.0509,
+            "recall_V": 0.0028,
+            "precision_V": 0.0031,
+            "recall_N": 0.001,
+            "precision_N": 0.0012,
+            "macro_f1": 0.011,
+            "macro_precision": 0.0146,
+            "macro_recall": 0.0113
+          }
+        },
+        {
+          "iteration": 15,
+          "params": {
+            "shield_threshold": 0.679,
+            "v_weight": 1.093,
+            "s_weight": 2.69,
+            "f_weight": 3.013,
+            "v_prob_multiplier": 1.593,
+            "s_prob_multiplier": 1.037,
+            "f_prob_multiplier": 2.519
+          },
+          "3seed_means": {
+            "recall_F": 0.7405,
+            "precision_F": 0.1446,
+            "recall_S": 0.1463,
+            "precision_S": 0.4438,
+            "recall_V": 0.8851,
+            "precision_V": 0.8028,
+            "recall_N": 0.9515,
+            "precision_N": 0.9668,
+            "macro_f1": 0.5657,
+            "macro_precision": 0.5895,
+            "macro_recall": 0.6809
+          },
+          "3seed_stds": {
+            "recall_F": 0.0318,
+            "precision_F": 0.0022,
+            "recall_S": 0.0218,
+            "precision_S": 0.0387,
+            "recall_V": 0.0016,
+            "precision_V": 0.0072,
+            "recall_N": 0.0022,
+            "precision_N": 0.0012,
+            "macro_f1": 0.0076,
+            "macro_precision": 0.011,
+            "macro_recall": 0.0087
+          }
+        }
+      ]
+    },
+    {
+      "run_index": 2,
+      "t0_macro_f1": 0.5717,
+      "trajectory": [
+        {
+          "iteration": 1,
+          "params": {
+            "shield_threshold": 0.7,
+            "v_weight": 1.356,
+            "s_weight": 5.938,
+            "f_weight": 3.087,
+            "v_prob_multiplier": 1.258,
+            "s_prob_multiplier": 2.45,
+            "f_prob_multiplier": 1.508
+          },
+          "3seed_means": {
+            "recall_F": 0.6658,
+            "precision_F": 0.1531,
+            "recall_S": 0.2823,
+            "precision_S": 0.438,
+            "recall_V": 0.8694,
+            "precision_V": 0.8514,
+            "recall_N": 0.9526,
+            "precision_N": 0.9683,
+            "macro_f1": 0.6032,
+            "macro_precision": 0.6027,
+            "macro_recall": 0.6925
+          },
+          "3seed_stds": {
+            "recall_F": 0.0323,
+            "precision_F": 0.0109,
+            "recall_S": 0.023,
+            "precision_S": 0.0205,
+            "recall_V": 0.0017,
+            "precision_V": 0.0133,
+            "recall_N": 0.0018,
+            "precision_N": 0.0007,
+            "macro_f1": 0.0118,
+            "macro_precision": 0.0111,
+            "macro_recall": 0.0144
+          }
+        },
+        {
+          "iteration": 2,
+          "params": {
+            "shield_threshold": 0.476,
+            "v_weight": 1.557,
+            "s_weight": 4.182,
+            "f_weight": 1.866,
+            "v_prob_multiplier": 1.255,
+            "s_prob_multiplier": 1.902,
+            "f_prob_multiplier": 1.978
+          },
+          "3seed_means": {
+            "recall_F": 0.6332,
+            "precision_F": 0.1563,
+            "recall_S": 0.2409,
+            "precision_S": 0.4512,
+            "recall_V": 0.8792,
+            "precision_V": 0.8396,
+            "recall_N": 0.9572,
+            "precision_N": 0.9678,
+            "macro_f1": 0.5964,
+            "macro_precision": 0.6037,
+            "macro_recall": 0.6776
+          },
+          "3seed_stds": {
+            "recall_F": 0.0356,
+            "precision_F": 0.0067,
+            "recall_S": 0.0317,
+            "precision_S": 0.0293,
+            "recall_V": 0.0029,
+            "precision_V": 0.0028,
+            "recall_N": 0.0029,
+            "precision_N": 0.0013,
+            "macro_f1": 0.0058,
+            "macro_precision": 0.0054,
+            "macro_recall": 0.0125
+          }
+        },
+        {
+          "iteration": 3,
+          "params": {
+            "shield_threshold": 0.566,
+            "v_weight": 1.169,
+            "s_weight": 4.152,
+            "f_weight": 1.485,
+            "v_prob_multiplier": 1.518,
+            "s_prob_multiplier": 2.409,
+            "f_prob_multiplier": 2.472
+          },
+          "3seed_means": {
+            "recall_F": 0.7251,
+            "precision_F": 0.1519,
+            "recall_S": 0.243,
+            "precision_S": 0.4344,
+            "recall_V": 0.8784,
+            "precision_V": 0.8279,
+            "recall_N": 0.9507,
+            "precision_N": 0.9693,
+            "macro_f1": 0.5937,
+            "macro_precision": 0.5959,
+            "macro_recall": 0.6993
+          },
+          "3seed_stds": {
+            "recall_F": 0.0135,
+            "precision_F": 0.0035,
+            "recall_S": 0.0318,
+            "precision_S": 0.0309,
+            "recall_V": 0.0021,
+            "precision_V": 0.0091,
+            "recall_N": 0.0014,
+            "precision_N": 0.0008,
+            "macro_f1": 0.0091,
+            "macro_precision": 0.0096,
+            "macro_recall": 0.0108
+          }
+        },
+        {
+          "iteration": 4,
+          "params": {
+            "shield_threshold": 0.681,
+            "v_weight": 1.906,
+            "s_weight": 3.857,
+            "f_weight": 2.569,
+            "v_prob_multiplier": 1.158,
+            "s_prob_multiplier": 1.11,
+            "f_prob_multiplier": 1.324
+          },
+          "3seed_means": {
+            "recall_F": 0.6418,
+            "precision_F": 0.1551,
+            "recall_S": 0.164,
+            "precision_S": 0.4351,
+            "recall_V": 0.8912,
+            "precision_V": 0.8154,
+            "recall_N": 0.9585,
+            "precision_N": 0.9666,
+            "macro_f1": 0.5755,
+            "macro_precision": 0.593,
+            "macro_recall": 0.6639
+          },
+          "3seed_stds": {
+            "recall_F": 0.047,
+            "precision_F": 0.0019,
+            "recall_S": 0.01,
+            "precision_S": 0.0112,
+            "recall_V": 0.0038,
+            "precision_V": 0.0019,
+            "recall_N": 0.0025,
+            "precision_N": 0.0003,
+            "macro_f1": 0.0027,
+            "macro_precision": 0.0021,
+            "macro_recall": 0.011
+          }
+        },
+        {
+          "iteration": 5,
+          "params": {
+            "shield_threshold": 0.429,
+            "v_weight": 1.958,
+            "s_weight": 4.266,
+            "f_weight": 1.063,
+            "v_prob_multiplier": 1.092,
+            "s_prob_multiplier": 3.985,
+            "f_prob_multiplier": 1.73
+          },
+          "3seed_means": {
+            "recall_F": 0.5945,
+            "precision_F": 0.1529,
+            "recall_S": 0.335,
+            "precision_S": 0.4114,
+            "recall_V": 0.8701,
+            "precision_V": 0.85,
+            "recall_N": 0.9519,
+            "precision_N": 0.9704,
+            "macro_f1": 0.6081,
+            "macro_precision": 0.5962,
+            "macro_recall": 0.6879
+          },
+          "3seed_stds": {
+            "recall_F": 0.1241,
+            "precision_F": 0.0076,
+            "recall_S": 0.0105,
+            "precision_S": 0.0129,
+            "recall_V": 0.0057,
+            "precision_V": 0.0076,
+            "recall_N": 0.004,
+            "precision_N": 0.0009,
+            "macro_f1": 0.0073,
+            "macro_precision": 0.0064,
+            "macro_recall": 0.0308
+          }
+        },
+        {
+          "iteration": 6,
+          "params": {
+            "shield_threshold": 0.674,
+            "v_weight": 1.447,
+            "s_weight": 4.844,
+            "f_weight": 1.339,
+            "v_prob_multiplier": 1.071,
+            "s_prob_multiplier": 1.964,
+            "f_prob_multiplier": 2.726
+          },
+          "3seed_means": {
+            "recall_F": 0.6985,
+            "precision_F": 0.1545,
+            "recall_S": 0.2807,
+            "precision_S": 0.4686,
+            "recall_V": 0.8617,
+            "precision_V": 0.8477,
+            "recall_N": 0.9543,
+            "precision_N": 0.9689,
+            "macro_f1": 0.6047,
+            "macro_precision": 0.6099,
+            "macro_recall": 0.6988
+          },
+          "3seed_stds": {
+            "recall_F": 0.043,
+            "precision_F": 0.0015,
+            "recall_S": 0.0811,
+            "precision_S": 0.0705,
+            "recall_V": 0.0036,
+            "precision_V": 0.01,
+            "recall_N": 0.0022,
+            "precision_N": 0.0027,
+            "macro_f1": 0.022,
+            "macro_precision": 0.0205,
+            "macro_recall": 0.0274
+          }
+        },
+        {
+          "iteration": 7,
+          "params": {
+            "shield_threshold": 0.619,
+            "v_weight": 1.798,
+            "s_weight": 3.925,
+            "f_weight": 1.121,
+            "v_prob_multiplier": 1.385,
+            "s_prob_multiplier": 3.82,
+            "f_prob_multiplier": 2.11
+          },
+          "3seed_means": {
+            "recall_F": 0.5979,
+            "precision_F": 0.1599,
+            "recall_S": 0.2901,
+            "precision_S": 0.4144,
+            "recall_V": 0.8819,
+            "precision_V": 0.8347,
+            "recall_N": 0.9546,
+            "precision_N": 0.9701,
+            "macro_f1": 0.6031,
+            "macro_precision": 0.5948,
+            "macro_recall": 0.6811
+          },
+          "3seed_stds": {
+            "recall_F": 0.0657,
+            "precision_F": 0.01,
+            "recall_S": 0.0298,
+            "precision_S": 0.0247,
+            "recall_V": 0.0043,
+            "precision_V": 0.0052,
+            "recall_N": 0.0049,
+            "precision_N": 0.0015,
+            "macro_f1": 0.0066,
+            "macro_precision": 0.0054,
+            "macro_recall": 0.0155
+          }
+        },
+        {
+          "iteration": 8,
+          "params": {
+            "shield_threshold": 0.628,
+            "v_weight": 1.726,
+            "s_weight": 5.665,
+            "f_weight": 2.216,
+            "v_prob_multiplier": 1.258,
+            "s_prob_multiplier": 2.379,
+            "f_prob_multiplier": 2.682
+          },
+          "3seed_means": {
+            "recall_F": 0.7002,
+            "precision_F": 0.1443,
+            "recall_S": 0.2424,
+            "precision_S": 0.4155,
+            "recall_V": 0.8778,
+            "precision_V": 0.8352,
+            "recall_N": 0.9489,
+            "precision_N": 0.9685,
+            "macro_f1": 0.5899,
+            "macro_precision": 0.5909,
+            "macro_recall": 0.6923
+          },
+          "3seed_stds": {
+            "recall_F": 0.0334,
+            "precision_F": 0.0072,
+            "recall_S": 0.018,
+            "precision_S": 0.0204,
+            "recall_V": 0.0038,
+            "precision_V": 0.0078,
+            "recall_N": 0.0028,
+            "precision_N": 0.0005,
+            "macro_f1": 0.0068,
+            "macro_precision": 0.0073,
+            "macro_recall": 0.0035
+          }
+        },
+        {
+          "iteration": 9,
+          "params": {
+            "shield_threshold": 0.588,
+            "v_weight": 1.631,
+            "s_weight": 3.453,
+            "f_weight": 1.152,
+            "v_prob_multiplier": 1.07,
+            "s_prob_multiplier": 1.776,
+            "f_prob_multiplier": 2.561
+          },
+          "3seed_means": {
+            "recall_F": 0.5833,
+            "precision_F": 0.159,
+            "recall_S": 0.219,
+            "precision_S": 0.4533,
+            "recall_V": 0.8754,
+            "precision_V": 0.8385,
+            "recall_N": 0.9616,
+            "precision_N": 0.9665,
+            "macro_f1": 0.5914,
+            "macro_precision": 0.6043,
+            "macro_recall": 0.6599
+          },
+          "3seed_stds": {
+            "recall_F": 0.0316,
+            "precision_F": 0.0004,
+            "recall_S": 0.017,
+            "precision_S": 0.0161,
+            "recall_V": 0.0016,
+            "precision_V": 0.0051,
+            "recall_N": 0.0014,
+            "precision_N": 0.0009,
+            "macro_f1": 0.0044,
+            "macro_precision": 0.0036,
+            "macro_recall": 0.0091
+          }
+        },
+        {
+          "iteration": 10,
+          "params": {
+            "shield_threshold": 0.652,
+            "v_weight": 1.958,
+            "s_weight": 3.897,
+            "f_weight": 2.941,
+            "v_prob_multiplier": 0.997,
+            "s_prob_multiplier": 4.715,
+            "f_prob_multiplier": 2.951
+          },
+          "3seed_means": {
+            "recall_F": 0.7328,
+            "precision_F": 0.1392,
+            "recall_S": 0.37,
+            "precision_S": 0.434,
+            "recall_V": 0.8557,
+            "precision_V": 0.8665,
+            "recall_N": 0.9427,
+            "precision_N": 0.9718,
+            "macro_f1": 0.6126,
+            "macro_precision": 0.6029,
+            "macro_recall": 0.7253
+          },
+          "3seed_stds": {
+            "recall_F": 0.0188,
+            "precision_F": 0.0037,
+            "recall_S": 0.0777,
+            "precision_S": 0.0493,
+            "recall_V": 0.0054,
+            "precision_V": 0.0102,
+            "recall_N": 0.0024,
+            "precision_N": 0.0027,
+            "macro_f1": 0.0172,
+            "macro_precision": 0.0152,
+            "macro_recall": 0.0138
+          }
+        },
+        {
+          "iteration": 11,
+          "params": {
+            "shield_threshold": 0.449,
+            "v_weight": 1.231,
+            "s_weight": 5.089,
+            "f_weight": 1.558,
+            "v_prob_multiplier": 1.507,
+            "s_prob_multiplier": 3.426,
+            "f_prob_multiplier": 1.557
+          },
+          "3seed_means": {
+            "recall_F": 0.64,
+            "precision_F": 0.1588,
+            "recall_S": 0.354,
+            "precision_S": 0.4479,
+            "recall_V": 0.8756,
+            "precision_V": 0.8318,
+            "recall_N": 0.9515,
+            "precision_N": 0.9727,
+            "macro_f1": 0.6159,
+            "macro_precision": 0.6028,
+            "macro_recall": 0.7053
+          },
+          "3seed_stds": {
+            "recall_F": 0.0955,
+            "precision_F": 0.0088,
+            "recall_S": 0.0321,
+            "precision_S": 0.0183,
+            "recall_V": 0.0035,
+            "precision_V": 0.0052,
+            "recall_N": 0.0053,
+            "precision_N": 0.0015,
+            "macro_f1": 0.0036,
+            "macro_precision": 0.0024,
+            "macro_recall": 0.0224
+          }
+        },
+        {
+          "iteration": 12,
+          "params": {
+            "shield_threshold": 0.632,
+            "v_weight": 1.835,
+            "s_weight": 2.386,
+            "f_weight": 3.204,
+            "v_prob_multiplier": 1.445,
+            "s_prob_multiplier": 3.998,
+            "f_prob_multiplier": 1.443
+          },
+          "3seed_means": {
+            "recall_F": 0.585,
+            "precision_F": 0.1455,
+            "recall_S": 0.3388,
+            "precision_S": 0.487,
+            "recall_V": 0.8874,
+            "precision_V": 0.8171,
+            "recall_N": 0.9537,
+            "precision_N": 0.9728,
+            "macro_f1": 0.6114,
+            "macro_precision": 0.6056,
+            "macro_recall": 0.6912
+          },
+          "3seed_stds": {
+            "recall_F": 0.1172,
+            "precision_F": 0.0149,
+            "recall_S": 0.0429,
+            "precision_S": 0.0271,
+            "recall_V": 0.003,
+            "precision_V": 0.0029,
+            "recall_N": 0.0022,
+            "precision_N": 0.001,
+            "macro_f1": 0.0032,
+            "macro_precision": 0.0033,
+            "macro_recall": 0.0173
+          }
+        },
+        {
+          "iteration": 13,
+          "params": {
+            "shield_threshold": 0.577,
+            "v_weight": 1.157,
+            "s_weight": 5.11,
+            "f_weight": 3.088,
+            "v_prob_multiplier": 1.559,
+            "s_prob_multiplier": 4.242,
+            "f_prob_multiplier": 1.564
+          },
+          "3seed_means": {
+            "recall_F": 0.7457,
+            "precision_F": 0.1534,
+            "recall_S": 0.3845,
+            "precision_S": 0.4456,
+            "recall_V": 0.8629,
+            "precision_V": 0.843,
+            "recall_N": 0.945,
+            "precision_N": 0.9737,
+            "macro_f1": 0.6195,
+            "macro_precision": 0.6039,
+            "macro_recall": 0.7345
+          },
+          "3seed_stds": {
+            "recall_F": 0.0064,
+            "precision_F": 0.0027,
+            "recall_S": 0.0899,
+            "precision_S": 0.0587,
+            "recall_V": 0.0043,
+            "precision_V": 0.0119,
+            "recall_N": 0.0005,
+            "precision_N": 0.0028,
+            "macro_f1": 0.0215,
+            "macro_precision": 0.0183,
+            "macro_recall": 0.0239
+          }
+        },
+        {
+          "iteration": 14,
+          "params": {
+            "shield_threshold": 0.539,
+            "v_weight": 1.472,
+            "s_weight": 5.073,
+            "f_weight": 1.4,
+            "v_prob_multiplier": 1.43,
+            "s_prob_multiplier": 3.831,
+            "f_prob_multiplier": 1.477
+          },
+          "3seed_means": {
+            "recall_F": 0.5799,
+            "precision_F": 0.1584,
+            "recall_S": 0.3335,
+            "precision_S": 0.4298,
+            "recall_V": 0.874,
+            "precision_V": 0.8327,
+            "recall_N": 0.9543,
+            "precision_N": 0.9715,
+            "macro_f1": 0.6098,
+            "macro_precision": 0.5981,
+            "macro_recall": 0.6854
+          },
+          "3seed_stds": {
+            "recall_F": 0.0269,
+            "precision_F": 0.0124,
+            "recall_S": 0.0381,
+            "precision_S": 0.0228,
+            "recall_V": 0.0041,
+            "precision_V": 0.0071,
+            "recall_N": 0.0039,
+            "precision_N": 0.001,
+            "macro_f1": 0.0095,
+            "macro_precision": 0.0075,
+            "macro_recall": 0.0151
+          }
+        },
+        {
+          "iteration": 15,
+          "params": {
+            "shield_threshold": 0.487,
+            "v_weight": 1.955,
+            "s_weight": 2.707,
+            "f_weight": 1.957,
+            "v_prob_multiplier": 1.35,
+            "s_prob_multiplier": 3.32,
+            "f_prob_multiplier": 1.369
+          },
+          "3seed_means": {
+            "recall_F": 0.6005,
+            "precision_F": 0.1516,
+            "recall_S": 0.3063,
+            "precision_S": 0.4637,
+            "recall_V": 0.8883,
+            "precision_V": 0.8163,
+            "recall_N": 0.9544,
+            "precision_N": 0.9716,
+            "macro_f1": 0.6058,
+            "macro_precision": 0.6009,
+            "macro_recall": 0.6874
+          },
+          "3seed_stds": {
+            "recall_F": 0.0877,
+            "precision_F": 0.0087,
+            "recall_S": 0.0763,
+            "precision_S": 0.0577,
+            "recall_V": 0.0036,
+            "precision_V": 0.01,
+            "recall_N": 0.0023,
+            "precision_N": 0.0019,
+            "macro_f1": 0.0159,
+            "macro_precision": 0.015,
+            "macro_recall": 0.0078
+          }
+        }
+      ]
+    },
+    {
+      "run_index": 3,
+      "t0_macro_f1": 0.5717,
+      "trajectory": [
+        {
+          "iteration": 1,
+          "params": {
+            "shield_threshold": 0.658,
+            "v_weight": 1.657,
+            "s_weight": 3.409,
+            "f_weight": 2.653,
+            "v_prob_multiplier": 1.273,
+            "s_prob_multiplier": 3.592,
+            "f_prob_multiplier": 2.07
+          },
+          "3seed_means": {
+            "recall_F": 0.695,
+            "precision_F": 0.1481,
+            "recall_S": 0.3243,
+            "precision_S": 0.4572,
+            "recall_V": 0.8722,
+            "precision_V": 0.8479,
+            "recall_N": 0.9498,
+            "precision_N": 0.9711,
+            "macro_f1": 0.6105,
+            "macro_precision": 0.606,
+            "macro_recall": 0.7104
+          },
+          "3seed_stds": {
+            "recall_F": 0.0265,
+            "precision_F": 0.0023,
+            "recall_S": 0.0878,
+            "precision_S": 0.0663,
+            "recall_V": 0.0024,
+            "precision_V": 0.0108,
+            "recall_N": 0.0019,
+            "precision_N": 0.0024,
+            "macro_f1": 0.0226,
+            "macro_precision": 0.0204,
+            "macro_recall": 0.0155
+          }
+        },
+        {
+          "iteration": 2,
+          "params": {
+            "shield_threshold": 0.417,
+            "v_weight": 1.408,
+            "s_weight": 2.09,
+            "f_weight": 2.89,
+            "v_prob_multiplier": 1.301,
+            "s_prob_multiplier": 2.738,
+            "f_prob_multiplier": 1.255
+          },
+          "3seed_means": {
+            "recall_F": 0.6142,
+            "precision_F": 0.1543,
+            "recall_S": 0.2927,
+            "precision_S": 0.4679,
+            "recall_V": 0.887,
+            "precision_V": 0.8111,
+            "recall_N": 0.9549,
+            "precision_N": 0.9715,
+            "macro_f1": 0.6041,
+            "macro_precision": 0.6012,
+            "macro_recall": 0.6872
+          },
+          "3seed_stds": {
+            "recall_F": 0.0487,
+            "precision_F": 0.0121,
+            "recall_S": 0.0639,
+            "precision_S": 0.0588,
+            "recall_V": 0.0041,
+            "precision_V": 0.0055,
+            "recall_N": 0.0002,
+            "precision_N": 0.002,
+            "macro_f1": 0.0136,
+            "macro_precision": 0.0138,
+            "macro_recall": 0.0093
+          }
+        },
+        {
+          "iteration": 3,
+          "params": {
+            "shield_threshold": 0.697,
+            "v_weight": 1.717,
+            "s_weight": 4.976,
+            "f_weight": 2.937,
+            "v_prob_multiplier": 1.441,
+            "s_prob_multiplier": 2.478,
+            "f_prob_multiplier": 0.941
+          },
+          "3seed_means": {
+            "recall_F": 0.5507,
+            "precision_F": 0.1668,
+            "recall_S": 0.2446,
+            "precision_S": 0.4146,
+            "recall_V": 0.8868,
+            "precision_V": 0.8091,
+            "recall_N": 0.9596,
+            "precision_N": 0.9695,
+            "macro_f1": 0.5935,
+            "macro_precision": 0.59,
+            "macro_recall": 0.6604
+          },
+          "3seed_stds": {
+            "recall_F": 0.0451,
+            "precision_F": 0.0128,
+            "recall_S": 0.0198,
+            "precision_S": 0.0288,
+            "recall_V": 0.0034,
+            "precision_V": 0.0107,
+            "recall_N": 0.0024,
+            "precision_N": 0.0007,
+            "macro_f1": 0.0111,
+            "macro_precision": 0.0121,
+            "macro_recall": 0.0158
+          }
+        },
+        {
+          "iteration": 4,
+          "params": {
+            "shield_threshold": 0.514,
+            "v_weight": 1.813,
+            "s_weight": 1.976,
+            "f_weight": 2.179,
+            "v_prob_multiplier": 1.531,
+            "s_prob_multiplier": 4.585,
+            "f_prob_multiplier": 1.778
+          },
+          "3seed_means": {
+            "recall_F": 0.6332,
+            "precision_F": 0.149,
+            "recall_S": 0.4166,
+            "precision_S": 0.521,
+            "recall_V": 0.8853,
+            "precision_V": 0.8303,
+            "recall_N": 0.9512,
+            "precision_N": 0.9754,
+            "macro_f1": 0.6309,
+            "macro_precision": 0.6189,
+            "macro_recall": 0.7216
+          },
+          "3seed_stds": {
+            "recall_F": 0.0887,
+            "precision_F": 0.0071,
+            "recall_S": 0.0359,
+            "precision_S": 0.0219,
+            "recall_V": 0.0011,
+            "precision_V": 0.0029,
+            "recall_N": 0.003,
+            "precision_N": 0.0008,
+            "macro_f1": 0.0058,
+            "macro_precision": 0.0051,
+            "macro_recall": 0.0169
+          }
+        },
+        {
+          "iteration": 5,
+          "params": {
+            "shield_threshold": 0.461,
+            "v_weight": 1.272,
+            "s_weight": 3.711,
+            "f_weight": 2.212,
+            "v_prob_multiplier": 1.412,
+            "s_prob_multiplier": 3.796,
+            "f_prob_multiplier": 1.736
+          },
+          "3seed_means": {
+            "recall_F": 0.6649,
+            "precision_F": 0.1588,
+            "recall_S": 0.4017,
+            "precision_S": 0.4739,
+            "recall_V": 0.8704,
+            "precision_V": 0.8516,
+            "recall_N": 0.951,
+            "precision_N": 0.9735,
+            "macro_f1": 0.6282,
+            "macro_precision": 0.6144,
+            "macro_recall": 0.722
+          },
+          "3seed_stds": {
+            "recall_F": 0.0369,
+            "precision_F": 0.0092,
+            "recall_S": 0.0823,
+            "precision_S": 0.0522,
+            "recall_V": 0.0013,
+            "precision_V": 0.0138,
+            "recall_N": 0.0024,
+            "precision_N": 0.0027,
+            "macro_f1": 0.0169,
+            "macro_precision": 0.0151,
+            "macro_recall": 0.025
+          }
+        },
+        {
+          "iteration": 6,
+          "params": {
+            "shield_threshold": 0.521,
+            "v_weight": 1.94,
+            "s_weight": 5.806,
+            "f_weight": 2.622,
+            "v_prob_multiplier": 1.364,
+            "s_prob_multiplier": 2.95,
+            "f_prob_multiplier": 2.007
+          },
+          "3seed_means": {
+            "recall_F": 0.6735,
+            "precision_F": 0.1508,
+            "recall_S": 0.3105,
+            "precision_S": 0.4463,
+            "recall_V": 0.8809,
+            "precision_V": 0.8343,
+            "recall_N": 0.9501,
+            "precision_N": 0.9712,
+            "macro_f1": 0.6074,
+            "macro_precision": 0.6006,
+            "macro_recall": 0.7038
+          },
+          "3seed_stds": {
+            "recall_F": 0.0888,
+            "precision_F": 0.0068,
+            "recall_S": 0.0218,
+            "precision_S": 0.0187,
+            "recall_V": 0.003,
+            "precision_V": 0.0132,
+            "recall_N": 0.0029,
+            "precision_N": 0.0008,
+            "macro_f1": 0.0091,
+            "macro_precision": 0.0086,
+            "macro_recall": 0.0256
+          }
+        },
+        {
+          "iteration": 7,
+          "params": {
+            "shield_threshold": 0.526,
+            "v_weight": 1.177,
+            "s_weight": 4.028,
+            "f_weight": 2.407,
+            "v_prob_multiplier": 1.076,
+            "s_prob_multiplier": 2.425,
+            "f_prob_multiplier": 2.84
+          },
+          "3seed_means": {
+            "recall_F": 0.7233,
+            "precision_F": 0.1447,
+            "recall_S": 0.2867,
+            "precision_S": 0.4551,
+            "recall_V": 0.8542,
+            "precision_V": 0.8606,
+            "recall_N": 0.9495,
+            "precision_N": 0.9678,
+            "macro_f1": 0.602,
+            "macro_precision": 0.607,
+            "macro_recall": 0.7034
+          },
+          "3seed_stds": {
+            "recall_F": 0.0235,
+            "precision_F": 0.004,
+            "recall_S": 0.0551,
+            "precision_S": 0.0385,
+            "recall_V": 0.0018,
+            "precision_V": 0.0159,
+            "recall_N": 0.0012,
+            "precision_N": 0.0011,
+            "macro_f1": 0.0145,
+            "macro_precision": 0.0132,
+            "macro_recall": 0.0154
+          }
+        },
+        {
+          "iteration": 8,
+          "params": {
+            "shield_threshold": 0.545,
+            "v_weight": 1.364,
+            "s_weight": 3.81,
+            "f_weight": 1.298,
+            "v_prob_multiplier": 1.563,
+            "s_prob_multiplier": 2.665,
+            "f_prob_multiplier": 1.128
+          },
+          "3seed_means": {
+            "recall_F": 0.5773,
+            "precision_F": 0.1807,
+            "recall_S": 0.2596,
+            "precision_S": 0.4439,
+            "recall_V": 0.8886,
+            "precision_V": 0.8211,
+            "recall_N": 0.9619,
+            "precision_N": 0.9697,
+            "macro_f1": 0.6052,
+            "macro_precision": 0.6039,
+            "macro_recall": 0.6719
+          },
+          "3seed_stds": {
+            "recall_F": 0.0732,
+            "precision_F": 0.0061,
+            "recall_S": 0.0115,
+            "precision_S": 0.0079,
+            "recall_V": 0.0036,
+            "precision_V": 0.0046,
+            "recall_N": 0.0036,
+            "precision_N": 0.0006,
+            "macro_f1": 0.0026,
+            "macro_precision": 0.0015,
+            "macro_recall": 0.0172
+          }
+        },
+        {
+          "iteration": 9,
+          "params": {
+            "shield_threshold": 0.564,
+            "v_weight": 1.589,
+            "s_weight": 2.765,
+            "f_weight": 3.157,
+            "v_prob_multiplier": 1.219,
+            "s_prob_multiplier": 1.838,
+            "f_prob_multiplier": 1.599
+          },
+          "3seed_means": {
+            "recall_F": 0.628,
+            "precision_F": 0.1478,
+            "recall_S": 0.2522,
+            "precision_S": 0.4951,
+            "recall_V": 0.8802,
+            "precision_V": 0.8258,
+            "recall_N": 0.9565,
+            "precision_N": 0.9686,
+            "macro_f1": 0.5966,
+            "macro_precision": 0.6093,
+            "macro_recall": 0.6792
+          },
+          "3seed_stds": {
+            "recall_F": 0.0777,
+            "precision_F": 0.0114,
+            "recall_S": 0.0716,
+            "precision_S": 0.0643,
+            "recall_V": 0.0031,
+            "precision_V": 0.0107,
+            "recall_N": 0.0015,
+            "precision_N": 0.0019,
+            "macro_f1": 0.0166,
+            "macro_precision": 0.0165,
+            "macro_recall": 0.013
+          }
+        },
+        {
+          "iteration": 10,
+          "params": {
+            "shield_threshold": 0.45,
+            "v_weight": 1.532,
+            "s_weight": 1.824,
+            "f_weight": 2.83,
+            "v_prob_multiplier": 1.419,
+            "s_prob_multiplier": 1.591,
+            "f_prob_multiplier": 1.196
+          },
+          "3seed_means": {
+            "recall_F": 0.6469,
+            "precision_F": 0.1554,
+            "recall_S": 0.1889,
+            "precision_S": 0.4632,
+            "recall_V": 0.899,
+            "precision_V": 0.7974,
+            "recall_N": 0.9569,
+            "precision_N": 0.9686,
+            "macro_f1": 0.5814,
+            "macro_precision": 0.5962,
+            "macro_recall": 0.6729
+          },
+          "3seed_stds": {
+            "recall_F": 0.0222,
+            "precision_F": 0.0069,
+            "recall_S": 0.0608,
+            "precision_S": 0.0832,
+            "recall_V": 0.0011,
+            "precision_V": 0.012,
+            "recall_N": 0.0025,
+            "precision_N": 0.0018,
+            "macro_f1": 0.0197,
+            "macro_precision": 0.0234,
+            "macro_recall": 0.0126
+          }
+        },
+        {
+          "iteration": 11,
+          "params": {
+            "shield_threshold": 0.514,
+            "v_weight": 1.641,
+            "s_weight": 3.634,
+            "f_weight": 2.057,
+            "v_prob_multiplier": 1.352,
+            "s_prob_multiplier": 2.999,
+            "f_prob_multiplier": 2.848
+          },
+          "3seed_means": {
+            "recall_F": 0.6675,
+            "precision_F": 0.1503,
+            "recall_S": 0.2925,
+            "precision_S": 0.4537,
+            "recall_V": 0.8774,
+            "precision_V": 0.8371,
+            "recall_N": 0.9523,
+            "precision_N": 0.9705,
+            "macro_f1": 0.6045,
+            "macro_precision": 0.6029,
+            "macro_recall": 0.6974
+          },
+          "3seed_stds": {
+            "recall_F": 0.0096,
+            "precision_F": 0.0052,
+            "recall_S": 0.0508,
+            "precision_S": 0.0371,
+            "recall_V": 0.0031,
+            "precision_V": 0.0022,
+            "recall_N": 0.0014,
+            "precision_N": 0.0021,
+            "macro_f1": 0.0115,
+            "macro_precision": 0.0096,
+            "macro_recall": 0.0105
+          }
+        },
+        {
+          "iteration": 12,
+          "params": {
+            "shield_threshold": 0.458,
+            "v_weight": 1.434,
+            "s_weight": 3.089,
+            "f_weight": 3.279,
+            "v_prob_multiplier": 1.097,
+            "s_prob_multiplier": 2.595,
+            "f_prob_multiplier": 1.417
+          },
+          "3seed_means": {
+            "recall_F": 0.7105,
+            "precision_F": 0.157,
+            "recall_S": 0.3027,
+            "precision_S": 0.4796,
+            "recall_V": 0.8702,
+            "precision_V": 0.8438,
+            "recall_N": 0.9527,
+            "precision_N": 0.97,
+            "macro_f1": 0.6115,
+            "macro_precision": 0.6126,
+            "macro_recall": 0.709
+          },
+          "3seed_stds": {
+            "recall_F": 0.0119,
+            "precision_F": 0.003,
+            "recall_S": 0.017,
+            "precision_S": 0.0129,
+            "recall_V": 0.0022,
+            "precision_V": 0.0009,
+            "recall_N": 0.0004,
+            "precision_N": 0.0006,
+            "macro_f1": 0.0052,
+            "macro_precision": 0.0042,
+            "macro_recall": 0.0068
+          }
+        },
+        {
+          "iteration": 13,
+          "params": {
+            "shield_threshold": 0.583,
+            "v_weight": 1.113,
+            "s_weight": 2.366,
+            "f_weight": 3.207,
+            "v_prob_multiplier": 1.344,
+            "s_prob_multiplier": 4.144,
+            "f_prob_multiplier": 1.968
+          },
+          "3seed_means": {
+            "recall_F": 0.7216,
+            "precision_F": 0.1511,
+            "recall_S": 0.3447,
+            "precision_S": 0.4601,
+            "recall_V": 0.8609,
+            "precision_V": 0.8452,
+            "recall_N": 0.9484,
+            "precision_N": 0.9715,
+            "macro_f1": 0.614,
+            "macro_precision": 0.6069,
+            "macro_recall": 0.7189
+          },
+          "3seed_stds": {
+            "recall_F": 0.0128,
+            "precision_F": 0.0072,
+            "recall_S": 0.0784,
+            "precision_S": 0.0641,
+            "recall_V": 0.0012,
+            "precision_V": 0.0029,
+            "recall_N": 0.0023,
+            "precision_N": 0.0028,
+            "macro_f1": 0.0182,
+            "macro_precision": 0.0164,
+            "macro_recall": 0.0167
+          }
+        },
+        {
+          "iteration": 14,
+          "params": {
+            "shield_threshold": 0.688,
+            "v_weight": 1.563,
+            "s_weight": 4.355,
+            "f_weight": 3.345,
+            "v_prob_multiplier": 1.095,
+            "s_prob_multiplier": 2.266,
+            "f_prob_multiplier": 2.463
+          },
+          "3seed_means": {
+            "recall_F": 0.7199,
+            "precision_F": 0.1456,
+            "recall_S": 0.3011,
+            "precision_S": 0.4818,
+            "recall_V": 0.8645,
+            "precision_V": 0.8457,
+            "recall_N": 0.9495,
+            "precision_N": 0.9697,
+            "macro_f1": 0.6066,
+            "macro_precision": 0.6107,
+            "macro_recall": 0.7088
+          },
+          "3seed_stds": {
+            "recall_F": 0.0382,
+            "precision_F": 0.0089,
+            "recall_S": 0.0325,
+            "precision_S": 0.0217,
+            "recall_V": 0.0025,
+            "precision_V": 0.0049,
+            "recall_N": 0.0049,
+            "precision_N": 0.0009,
+            "macro_f1": 0.0052,
+            "macro_precision": 0.0044,
+            "macro_recall": 0.0155
+          }
+        },
+        {
+          "iteration": 15,
+          "params": {
+            "shield_threshold": 0.581,
+            "v_weight": 1.971,
+            "s_weight": 1.198,
+            "f_weight": 1.066,
+            "v_prob_multiplier": 1.29,
+            "s_prob_multiplier": 3.486,
+            "f_prob_multiplier": 1.18
+          },
+          "3seed_means": {
+            "recall_F": 0.4725,
+            "precision_F": 0.1805,
+            "recall_S": 0.2902,
+            "precision_S": 0.5033,
+            "recall_V": 0.8925,
+            "precision_V": 0.807,
+            "recall_N": 0.9669,
+            "precision_N": 0.971,
+            "macro_f1": 0.6105,
+            "macro_precision": 0.6154,
+            "macro_recall": 0.6555
+          },
+          "3seed_stds": {
+            "recall_F": 0.0942,
+            "precision_F": 0.0078,
+            "recall_S": 0.0701,
+            "precision_S": 0.0657,
+            "recall_V": 0.004,
+            "precision_V": 0.0072,
+            "recall_N": 0.0055,
+            "precision_N": 0.002,
+            "macro_f1": 0.0208,
+            "macro_precision": 0.0186,
+            "macro_recall": 0.0361
+          }
+        }
+      ]
+    }
+  ]
+}

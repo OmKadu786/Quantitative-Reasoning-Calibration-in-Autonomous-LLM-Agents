@@ -1,0 +1,236 @@
+[
+  {
+    "model": "claude",
+    "dataset": "credit",
+    "condition": "c1",
+    "summary_file": "logs/claude/credit/summary_credit_c1_claude.json",
+    "raw_run_files": [
+      "logs/claude/credit/credit_c1_claude-sonnet-4-5_run01_t1789067241.json",
+      "logs/claude/credit/credit_c1_claude-sonnet-4-5_run02_t1789067640.json",
+      "logs/claude/credit/credit_c1_claude-sonnet-4-5_run03_t1789068059.json"
+    ],
+    "n_runs": 3,
+    "n_iterations_total": 45
+  },
+  {
+    "model": "claude",
+    "dataset": "credit",
+    "condition": "c2",
+    "summary_file": "logs/claude/credit/summary_credit_c2_claude.json",
+    "raw_run_files": [
+      "logs/claude/credit/credit_c2_claude-sonnet-4-5_run01_t1789068572.json",
+      "logs/claude/credit/credit_c2_claude-sonnet-4-5_run02_t1789068962.json",
+      "logs/claude/credit/credit_c2_claude-sonnet-4-5_run03_t1789069380.json"
+    ],
+    "n_runs": 3,
+    "n_iterations_total": 45
+  },
+  {
+    "model": "claude",
+    "dataset": "credit",
+    "condition": "c3",
+    "summary_file": "logs/claude/credit/summary_credit_c3_claude.json",
+    "raw_run_files": [
+      "logs/claude/credit/credit_c3_claude-sonnet-4-5_run01_t1789849352.json",
+      "logs/claude/credit/credit_c3_claude-sonnet-4-5_run02_t1789849795.json",
+      "logs/claude/credit/credit_c3_claude-sonnet-4-5_run03_t1789850236.json"
+    ],
+    "n_runs": 3,
+    "n_iterations_total": 45
+  },
+  {
+    "model": "claude",
+    "dataset": "ecg",
+    "condition": "c1",
+    "summary_file": "logs/claude/ecg/summary_ecg_c1_claude.json",
+    "raw_run_files": [
+      "logs/claude/ecg/ecg_c1_claude-sonnet-4-5_run01_t1789113138.json",
+      "logs/claude/ecg/ecg_c1_claude-sonnet-4-5_run02_t1789113593.json",
+      "logs/claude/ecg/ecg_c1_claude-sonnet-4-5_run03_t1789114060.json"
+    ],
+    "n_runs": 3,
+    "n_iterations_total": 45
+  },
+  {
+    "model": "claude",
+    "dataset": "ecg",
+    "condition": "c2",
+    "summary_file": "logs/claude/ecg/summary_ecg_c2_claude.json",
+    "raw_run_files": [
+      "logs/claude/ecg/ecg_c2_claude-sonnet-4-5_run01_t1789114717.json",
+      "logs/claude/ecg/ecg_c2_claude-sonnet-4-5_run02_t1789115204.json",
+      "logs/claude/ecg/ecg_c2_claude-sonnet-4-5_run03_t1789115673.json"
+    ],
+    "n_runs": 3,
+    "n_iterations_total": 45
+  },
+  {
+    "model": "claude",
+    "dataset": "ecg",
+    "condition": "c3",
+    "summary_file": "logs/claude/ecg/summary_ecg_c3_claude.json",
+    "raw_run_files": [
+      "logs/claude/ecg/ecg_c3_claude-sonnet-4-5_run01_t1789879658.json",
+      "logs/claude/ecg/ecg_c3_claude-sonnet-4-5_run02_t1789889424.json",
+      "logs/claude/ecg/ecg_c3_claude-sonnet-4-5_run03_t1789889968.json"
+    ],
+    "n_runs": 3,
+    "n_iterations_total": 45
+  },
+  {
+    "model": "deepseek",
+    "dataset": "credit",
+    "condition": "c1",
+    "summary_file": "logs/deepseek/credit/summary_credit_c1_deepseek.json",
+    "raw_run_files": [
+      "logs/deepseek/credit/credit_c1_deepseek-reasoner_run01_t1789020050.json",
+      "logs/deepseek/credit/credit_c1_deepseek-reasoner_run02_t1789020751.json",
+      "logs/deepseek/credit/credit_c1_deepseek-reasoner_run03_t1789021449.json"
+    ],
+    "n_runs": 3,
+    "n_iterations_total": 45
+  },
+  {
+    "model": "deepseek",
+    "dataset": "credit",
+    "condition": "c2",
+    "summary_file": "logs/deepseek/credit/summary_credit_c2_deepseek.json",
+    "raw_run_files": [
+      "logs/deepseek/credit/credit_c2_deepseek-reasoner_run01_t1789015978.json",
+      "logs/deepseek/credit/credit_c2_deepseek-reasoner_run02_t1789016586.json",
+      "logs/deepseek/credit/credit_c2_deepseek-reasoner_run03_t1789017263.json"
+    ],
+    "n_runs": 3,
+    "n_iterations_total": 45
+  },
+  {
+    "model": "deepseek",
+    "dataset": "credit",
+    "condition": "c3",
+    "summary_file": "logs/deepseek/credit/summary_credit_c3_deepseek.json",
+    "raw_run_files": [
+      "logs/deepseek/credit/credit_c3_deepseek-reasoner_run01_t1789816933.json",
+      "logs/deepseek/credit/credit_c3_deepseek-reasoner_run02_t1789817629.json",
+      "logs/deepseek/credit/credit_c3_deepseek-reasoner_run03_t1789818256.json"
+    ],
+    "n_runs": 3,
+    "n_iterations_total": 45
+  },
+  {
+    "model": "deepseek",
+    "dataset": "ecg",
+    "condition": "c1",
+    "summary_file": "logs/deepseek/ecg/summary_ecg_c1_deepseek.json",
+    "raw_run_files": [
+      "logs/deepseek/ecg/ecg_c1_deepseek-reasoner_run01_t1789025353.json",
+      "logs/deepseek/ecg/ecg_c1_deepseek-reasoner_run02_t1789026126.json",
+      "logs/deepseek/ecg/ecg_c1_deepseek-reasoner_run03_t1789026949.json"
+    ],
+    "n_runs": 3,
+    "n_iterations_total": 45
+  },
+  {
+    "model": "deepseek",
+    "dataset": "ecg",
+    "condition": "c2",
+    "summary_file": "logs/deepseek/ecg/summary_ecg_c2_deepseek.json",
+    "raw_run_files": [
+      "logs/deepseek/ecg/ecg_c2_deepseek-reasoner_run01_t1789029562.json",
+      "logs/deepseek/ecg/ecg_c2_deepseek-reasoner_run02_t1789030342.json",
+      "logs/deepseek/ecg/ecg_c2_deepseek-reasoner_run03_t1789031042.json"
+    ],
+    "n_runs": 3,
+    "n_iterations_total": 45
+  },
+  {
+    "model": "deepseek",
+    "dataset": "ecg",
+    "condition": "c3",
+    "summary_file": "logs/deepseek/ecg/summary_ecg_c3_deepseek.json",
+    "raw_run_files": [
+      "logs/deepseek/ecg/ecg_c3_deepseek-reasoner_run01_t1789830108.json",
+      "logs/deepseek/ecg/ecg_c3_deepseek-reasoner_run02_t1789830877.json",
+      "logs/deepseek/ecg/ecg_c3_deepseek-reasoner_run03_t1789840107.json"
+    ],
+    "n_runs": 3,
+    "n_iterations_total": 45
+  },
+  {
+    "model": "gpt",
+    "dataset": "credit",
+    "condition": "c1",
+    "summary_file": "logs/gpt/credit/summary_credit_c1_gpt.json",
+    "raw_run_files": [
+      "logs/gpt/credit/credit_c1_gpt-4o_run01_t1789039386.json",
+      "logs/gpt/credit/credit_c1_gpt-4o_run02_t1789039608.json",
+      "logs/gpt/credit/credit_c1_gpt-4o_run03_t1789039835.json"
+    ],
+    "n_runs": 3,
+    "n_iterations_total": 45
+  },
+  {
+    "model": "gpt",
+    "dataset": "credit",
+    "condition": "c2",
+    "summary_file": "logs/gpt/credit/summary_credit_c2_gpt.json",
+    "raw_run_files": [
+      "logs/gpt/credit/credit_c2_gpt-4o_run01_t1789040232.json",
+      "logs/gpt/credit/credit_c2_gpt-4o_run02_t1789040443.json",
+      "logs/gpt/credit/credit_c2_gpt-4o_run03_t1789040661.json"
+    ],
+    "n_runs": 3,
+    "n_iterations_total": 45
+  },
+  {
+    "model": "gpt",
+    "dataset": "credit",
+    "condition": "c3",
+    "summary_file": "logs/gpt/credit/summary_credit_c3_gpt.json",
+    "raw_run_files": [
+      "logs/gpt/credit/credit_c3_gpt-4o_run01_t1789843523.json",
+      "logs/gpt/credit/credit_c3_gpt-4o_run02_t1789843790.json",
+      "logs/gpt/credit/credit_c3_gpt-4o_run03_t1789844071.json"
+    ],
+    "n_runs": 3,
+    "n_iterations_total": 45
+  },
+  {
+    "model": "gpt",
+    "dataset": "ecg",
+    "condition": "c1",
+    "summary_file": "logs/gpt/ecg/summary_ecg_c1_gpt.json",
+    "raw_run_files": [
+      "logs/gpt/ecg/ecg_c1_gpt-4o_run01_t1789043332.json",
+      "logs/gpt/ecg/ecg_c1_gpt-4o_run02_t1789043590.json",
+      "logs/gpt/ecg/ecg_c1_gpt-4o_run03_t1789043830.json"
+    ],
+    "n_runs": 3,
+    "n_iterations_total": 45
+  },
+  {
+    "model": "gpt",
+    "dataset": "ecg",
+    "condition": "c2",
+    "summary_file": "logs/gpt/ecg/summary_ecg_c2_gpt.json",
+    "raw_run_files": [
+      "logs/gpt/ecg/ecg_c2_gpt-4o_run01_t1789044408.json",
+      "logs/gpt/ecg/ecg_c2_gpt-4o_run02_t1789044741.json",
+      "logs/gpt/ecg/ecg_c2_gpt-4o_run03_t1789044975.json"
+    ],
+    "n_runs": 3,
+    "n_iterations_total": 45
+  },
+  {
+    "model": "gpt",
+    "dataset": "ecg",
+    "condition": "c3",
+    "summary_file": "logs/gpt/ecg/summary_ecg_c3_gpt.json",
+    "raw_run_files": [
+      "logs/gpt/ecg/ecg_c3_gpt-4o_run01_t1789845882.json",
+      "logs/gpt/ecg/ecg_c3_gpt-4o_run02_t1789846361.json",
+      "logs/gpt/ecg/ecg_c3_gpt-4o_run03_t1789846831.json"
+    ],
+    "n_runs": 3,
+    "n_iterations_total": 45
+  }
+]

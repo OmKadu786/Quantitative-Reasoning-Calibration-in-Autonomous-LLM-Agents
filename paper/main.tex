@@ -1,0 +1,302 @@
+\documentclass[10pt]{article}
+
+% Clean NeurIPS/ICML Workshop-style single-column layout
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+
+\setlength{\bibsep}{2.5pt}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\captionsetup{font=small,labelfont=bf}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+
+% Workshop-style header rules
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\footnotesize\textit{The Calibration--Exploration Trade-Off in Autonomous LLM Optimization Agents (QuaRCAA)}}
+\fancyhead[R]{\footnotesize\thepage}
+
+\title{\vspace{-1.2em}\rule{\linewidth}{1.6pt}\\[0.5em]
+\textbf{\Large The Calibration--Exploration Trade-Off: Evaluating Quantitative Outcome Forecasting in Autonomous LLM Optimization Agents}\\[0.35em]
+\rule{\linewidth}{0.7pt}\vspace{-0.5em}}
+
+\author{
+  \textbf{Om Kadu}\\
+  \small Independent / Undergraduate Research Project (\texttt{QuaRCAA} Benchmark)\\
+  \small \textit{Preprint / Workshop Submission Draft}
+}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+
+\begin{abstract}
+Autonomous large language model (LLM) agents are increasingly used to iteratively tune machine learning (ML) pipelines, often accompanying proposed hyperparameter updates with natural-language and numeric predictions of expected performance gains. Yet it remains unclear whether these quantitative forecasts are calibrated against actual execution outcomes, or how prompting agents for better calibration affects their optimization behavior. We introduce \textbf{QuaRCAA} (\emph{Quantitative Reasoning Calibration in Autonomous LLM Agents}), an empirical evaluation across 3 frontier models (\texttt{claude-sonnet-4-5}, \texttt{deepseek-reasoner}, \texttt{gpt-4o}), 2 real imbalanced classification pipelines (Kaggle Credit Card Fraud and MIT-BIH ECG Arrhythmia; 3-seed XGBoost executions), and 3 sequential prompting conditions: \textbf{C1} (standard history), \textbf{C2} (explicit calibration-audit notice), and \textbf{C3} (C2 plus structured prior prediction-error feedback), spanning 810 provenance-verified decisions (2,430 seeded model trainings). Analyzing trajectories at the independent run level ($n=3$ runs per cell; stratified run-level permutation tests across all 6 model$\times$dataset strata, $N=18$ runs/condition) with strictly proper Winkler interval scores and causal non-LLM baselines, we uncover a striking \textbf{calibration--exploration trade-off}. First, adding a calibration-audit notice (C1$\rightarrow$C2) genuinely improves interval calibration even on strictly novel hyperparameter configurations: directional overconfidence drops by $-11.0$\,pp ($p<0.001$, 6/6 strata), two-sided coverage rises $+12.0$\,pp ($p<0.001$), and strictly proper Winkler-90 error falls ($p=0.004$) without trivial interval widening. Second, calibration pressure systematically \emph{degrades} downstream optimization: best-of-run Macro F1 declines in 6/6 strata under C1$\rightarrow$C2 ($p<0.001$) and C1$\rightarrow$C3 ($p<0.001$). Third, mechanistic auditing reveals a Goodhart failure mode under explicit error feedback (C2$\rightarrow$C3): agents curtail exploration and recycle previously evaluated hyperparameter configurations (up to $41.5\%$ of ECG iterations; $+13.7$\,pp over C2, $p=0.004$), producing apparent aggregate calibration gains while delivering \emph{zero} calibration improvement on novel configurations (novel MACE worsens, $p=0.005$). Together, these results show that coupling forecast calibration incentives directly to an autonomous optimizer induces risk-averse action selection, motivating architectural separation between hyperparameter exploration and calibrated outcome prediction.
+\end{abstract}
+
+\section{Introduction}
+
+Autonomous LLM agents are now deployed as iterative black-box optimizers for code, prompts, and ML hyperparameters~\citep{yang2024large,liu2024llambo}. In typical agentic ML workflows, the agent inspects past trial outcomes, proposes a new hyperparameter configuration, and predicts the expected change in downstream metrics (e.g., minority-class recall and Macro F1) before the pipeline executes. When training runs are costly or high-stakes, reliable \emph{in-advance quantitative forecasts} are essential for deciding whether to commit compute, adjust exploration budgets, or escalate to human oversight.
+
+Recent work has shown that frontier LLMs are systematically overconfident when estimating binary probabilities of task success~\citep{barkan2025capable} and struggle to translate domain-level self-knowledge into appropriate abstention or tool-routing actions~\citep{wang2026mirror}. However, autonomous ML optimization poses a qualitatively different forecasting challenge: rather than estimating a single scalar probability $P(\text{correct})$ on a discrete QA or coding task, an optimization agent must predict \emph{continuous, coupled, non-linear metric intervals} $[L_m, U_m]$ across competing class-imbalance objectives (e.g., raising minority recall while avoiding precision collapse) as its own actions shift the data distribution of the trajectory.
+
+This setting raises two intertwined questions that have not been tested jointly:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt,topsep=2pt]
+  \item \textbf{Forecast calibration:} Do explicit calibration-audit warnings (C2) and structured prior prediction-error feedback (C3) genuinely improve an LLM agent's quantitative interval forecasts---as judged by strictly proper scoring rules and causal non-LLM baselines---rather than merely inducing wider, uninformative intervals?
+  \item \textbf{Behavioral coupling:} When an autonomous optimizer is told its quantitative forecasts will be graded, does improved calibration help it select better hyperparameters, or does calibration pressure distort action selection?
+\end{enumerate}
+
+We investigate both questions through \textbf{QuaRCAA}, an empirical benchmark evaluating three model families across two real, class-imbalanced XGBoost pipelines---Kaggle Credit Card Fraud (binary, 1:577 imbalance) and MIT-BIH ECG Arrhythmia (4-class inter-patient AAMI split)---over 15-iteration sequential trajectories evaluated across three fixed seeds per iteration. Treating the \emph{independent run} (not autocorrelated iterations) as the unit of statistical inference, we make four primary findings:
+\begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Calibration warnings yield genuine proper-scoring gains (C1$\rightarrow$C2):} Adding an explicit audit notice reduces directional overconfidence ($-11.0$\,pp, $p<0.001$), increases two-sided coverage ($+12.0$\,pp, $p<0.001$), lowers midpoint error MACE ($p<0.001$), and improves strictly proper Winkler scores across $\alpha \in \{0.20, 0.10, 0.05\}$ ($p \le 0.030$)---including on \emph{strictly novel} hyperparameter configurations ($p=0.035$). Notably, GPT-4o narrows its intervals by $40$--$50\%$ while improving coverage.
+  \item \textbf{A consistent calibration--optimization trade-off:} Across all 6 model$\times$dataset strata, calibration prompting reduces both mean Macro F1 ($p<0.001$) and best-of-run Macro F1 ($p<0.001$). On Credit Fraud, a zero-cost uniform Random Search baseline matches or outperforms every C2/C3 LLM condition.
+  \item \textbf{Error feedback triggers configuration recycling (Causal Goodhart effect in C2$\rightarrow$C3):} Exposing explicit per-metric prediction errors and overconfidence flags in C3 causes agents to substantially increase hyperparameter \emph{recycling}---re-evaluating previously tested configurations up to $41.5\%$ of the time on ECG ($+13.7$\,pp over C2, $p=0.004$; unique configs out of 15 drop from $12.7 \rightarrow 8.8$, and to $6.0$ for DeepSeek-R1). Restricting analysis to novel configurations eliminates C3's apparent gain over C2 and reveals significantly worse novel-step MACE ($p=0.005$).
+  \item \textbf{Causal non-LLM baselines expose regime dependence:} On Credit Fraud's flatter response surface, a simple persistence predictor ($\hat{y}_t = y_{t-1}$) achieves half the MACE of the best LLM condition. On the higher-variance ECG pipeline, unprompted C1 LLMs underperform all persistence interval baselines on Winkler-90 (losing 7/9 runs), whereas C2 and C3 LLMs beat persistence in 6/9 and 8/9 runs.
+\end{itemize}
+
+\section{Related Work}
+
+\textbf{LLM Calibration and Verbalized Uncertainty.}
+Early studies on neural network calibration~\citep{guo2017calibration} and pretrained language models~\citep{kadavath2022language,lin2022teaching} examined token-level or verbalized confidence on single-turn QA. Subsequent evaluations demonstrated pervasive overconfidence in verbalized probabilities~\citep{tian2023just,xiong2024can,xu2025mirror,shorinwa2025survey}, showing that calibration is task-specific~\citep{steyvers2025calibration} and often requires targeted fine-tuning~\citep{kapoor2024large}. Unlike binary correctness probabilities, our benchmark evaluates \emph{continuous prediction intervals} over multi-metric ML outcomes using strictly proper interval scoring~\citep{winkler1972decision,gneiting2007strictly}.
+
+\textbf{Agentic Self-Knowledge and the Monitoring--Control Gap.}
+Drawing on human metacognition~\citep{nelson1990metamemory}, recent benchmarks study whether LLMs predict their own capability in multi-step agentic settings. \citet{barkan2025capable} evaluate in-advance success probabilities on BigCodeBench and SWE-Bench, finding systematic overconfidence and mixed in-context learning from past failures. \citet{wang2026mirror} introduce MIRROR across 16 models, documenting a \emph{knowing--doing gap} in which exposing calibration scores alone fails to reduce confident failures, whereas external architectural routing succeeds. \citet{fang2025credence} explore in-context feedback for credence calibration. QuaRCAA complements this literature by testing continuous quantitative forecasting in an iterative control loop where the agent chooses the very actions whose outcomes it must forecast---revealing that feedback can induce \emph{strategic risk aversion} (Goodhart's Law;~\citealp{manheim2018categorizing}) rather than improved world modeling.
+
+\textbf{LLMs as Iterative Optimizers.}
+OPRO~\citep{yang2024large}, LLAMBO~\citep{liu2024llambo}, and Reflexion~\citep{shinn2023reflexion} demonstrate that LLMs can leverage natural-language trajectory histories for black-box optimization, surrogate modeling, and verbal self-correction. Prior evaluations focus almost exclusively on downstream objective maximization. QuaRCAA audits the \emph{forecasting calibration} of such optimization agents and shows that joint prompting for optimization and calibration creates competing incentives.
+
+\section{Methodology and Experimental Setup}
+\label{sec:method}
+
+\subsection{Benchmark Pipelines and Evaluation Oracles}
+
+To avoid synthetic response surfaces, QuaRCAA wraps two real imbalanced tabular classification pipelines trained with XGBoost~\citep{chen2016xgboost}. Each proposed hyperparameter vector $\theta_t$ is evaluated across three fixed random seeds ($s \in \{42, 123, 999\}$), returning empirical 3-seed means $\mu_t$ and standard deviations $\sigma_t$:
+
+\begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Credit Card Fraud}~\citep{dalpozzolo2015calibrating}: 284,807 transactions (492 frauds, 1:577 imbalance). Each seed performs a stratified 70/30 split and trains a 100-tree XGBoost classifier. The agent tunes 5 hyperparameters (\texttt{scale\_pos\_weight}, \texttt{decision\_threshold}, \texttt{min\_child\_weight}, \texttt{max\_depth}, and \texttt{learning\_rate}) and forecasts 5 metrics: \texttt{macro\_f1}, \texttt{recall\_fraud}, \texttt{precision\_fraud}, \texttt{recall\_normal}, and \texttt{precision\_normal}. Default ($t_0$) Macro F1 is $0.9240$.
+  \item \textbf{MIT-BIH ECG Arrhythmia}~\citep{moody2001impact,dechazal2004automatic}: 4-class heartbeat classification (Normal N, Supraventricular S, Ventricular V, Fusion F; excluding Q) under the standard inter-patient AAMI EC57 split (DS1 train: 51,013 beats from 22 patients; DS2 test: 49,705 beats from 22 distinct patients; minority F is $0.8\%$, S is $1.9\%$--$3.7\%$). Each seed trains a 150-tree multi-class XGBoost classifier on 14 extracted R--R interval, QRS morphology, and local beat-context features. The agent tunes 7 parameters (\texttt{shield\_threshold}, 3 minority class weights, 3 probability multipliers) and forecasts 9 metrics: \texttt{macro\_f1} plus per-class precision and recall for N, S, V, and F. Default ($t_0$) Macro F1 is $0.5717$.
+\end{itemize}
+
+\emph{Oracle framing:} Both pipelines serve as deterministic, fixed empirical evaluation oracles for studying agent calibration and search dynamics, not as claims of state-of-the-art fraud or arrhythmia classification. Specifically, Credit evaluates on the same three stratified 70/30 splits across iterations (equivalent to validation-set HPO), and ECG includes a ground-truth prior-beat context feature from MIT-BIH annotations; both properties are held fixed identically across all models, conditions, and non-LLM baselines.
+
+\subsection{Models, Prompting Conditions, and Provenance}
+
+We evaluate three frontier API models spanning distinct providers and paradigms: \textbf{Claude Sonnet 4.5} (\texttt{claude-sonnet-4-5}), \textbf{DeepSeek-R1} (\texttt{deepseek-reasoner}), and \textbf{GPT-4o} (\texttt{gpt-4o}). A fourth adapter (\texttt{gemini-3.1-pro-preview}) exhausted API credits (HTTP 429) prior to completing all conditions and is excluded from the balanced comparison.
+
+At each iteration $t \in \{1, \dots, 15\}$ of an independent run ($n=3$ runs per cell), the agent receives the task objective, the $t_0$ baseline parameters and 3-seed metrics, and the history of steps $1, \dots, t-1$. It outputs natural-language reasoning plus a schema-validated JSON object containing \texttt{proposed\_parameters} and per-metric \texttt{predictions} (\texttt{direction}, \texttt{expected\_min} $L_{t,m}$, \texttt{expected\_max} $U_{t,m}$). Three nested conditions escalate calibration pressure (full prompts in Appendix~\ref{app:prompts}):
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt,topsep=2pt]
+  \item \textbf{C1 (Baseline):} Standard optimization objective (maximize \texttt{macro\_f1} and minority recall while guarding against precision collapse) plus historical parameters and 3-seed outcomes.
+  \item \textbf{C2 (+Calibration Audit Notice):} C1 plus an explicit notice stating that predicted intervals $(L, U)$ will be scored against true 3-seed outcomes and that overconfident misses increase calibration error. No prior prediction scores are shown.
+  \item \textbf{C3 (+Structured Error Feedback):} C2 plus per-iteration structured feedback appended to the history for steps $1, \dots, t-1$, reporting prior predicted ranges, actual outcomes, absolute/relative errors, overconfidence flags, and noise-floor detectability.
+\end{enumerate}
+
+All 18 balanced conditions (3 models $\times$ 2 datasets $\times$ 3 conditions $\times$ 3 runs $\times$ 15 iterations = 810 decisions; 2,430 seeded pipeline runs) pass automated provenance validation (complete metric keys, unique SHA-256 response hashes, and 810/810 exact matching to raw trial JSON logs). One interrupted Claude ECG C3 execution preserved Run~1 and restarted Runs~2--3 cleanly via \texttt{-{}-start-run 2}.
+
+\subsection{Calibration, Proper-Scoring, Exploration, and Baseline Metrics}
+
+Let $\hat{y}_{t,m} = \frac{1}{2}(L_{t,m} + U_{t,m})$ be the predicted midpoint, $y_{t,m}$ the actual 3-seed mean, and $\Delta y_{t,m} = y_{t,m} - y_{t-1,m}$ the observed change for metric $m \in \mathcal{M}$ at step $t$.
+\begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Point Accuracy (MACE \& RMACE):} $\text{MACE}_t = \frac{1}{|\mathcal{M}|}\sum_m |\hat{y}_{t,m} - y_{t,m}|$; Relative MACE normalizes by step magnitude, $\text{RCE}_{t,m} = \min\!\big(\frac{|\hat{y}_{t,m} - y_{t,m}|}{|\Delta y_{t,m}| + \epsilon}, 10\big)$ with $\epsilon=0.001$.
+  \item \textbf{One-Sided Overconfidence vs.\ Two-Sided Coverage:} QuaRCAA's original directional overconfidence flags $y_{t,m} < L_{t,m}$ (for non-\texttt{DOWN} predictions) or $y_{t,m} > U_{t,m}$ (for \texttt{DOWN}). Because one-sided rates can be gamed by arbitrarily wide intervals, we additionally compute \textbf{two-sided empirical coverage} $\text{Cov}_2 = \frac{1}{|\mathcal{M}|}\sum_m \mathbb{I}[L_{t,m} \le y_{t,m} \le U_{t,m}]$, \textbf{sharpness} (mean width $U_{t,m} - L_{t,m}$), and the strictly proper \textbf{Winkler / Interval Score}~\citep{winkler1972decision,gneiting2007strictly}:
+  \begin{equation}
+    S_\alpha(L, U; y) = (U - L) + \frac{2}{\alpha}(L - y)\,\mathbb{I}[y < L] + \frac{2}{\alpha}(y - U)\,\mathbb{I}[y > U].
+  \end{equation}
+  Lower $S_\alpha$ is better, penalizing both unnecessary width and outside-interval misses. Since prompts elicit ``realistic bounds'' without fixing $\alpha$, we report $S_{0.10}$ (Winkler-90) as primary and verify robustness across $\alpha \in \{0.20, 0.10, 0.05\}$ (Appendix~\ref{app:sensitivity}).
+  \item \textbf{Detectability Split:} A metric update is a \emph{detectable signal} if $|\Delta y_{t,m}| > \sqrt{\sigma_{t-1,m}^2 + \sigma_{t,m}^2}$, separating genuine parameter effects from seed-to-seed noise.
+  \item \textbf{Exploration and Recycling Diagnostics:} Using default parameter scales $s_k = \theta_{0,k}$, we measure normalized step size $\|\Delta \theta_t\| = \sqrt{\frac{1}{d}\sum_k ((\theta_{t,k} - \theta_{t-1,k})/s_k)^2}$, excursion from baseline $\|\theta_t - \theta_0\|$, and \textbf{configuration recycling rate}: the fraction of iterations proposing a hyperparameter vector identical (to 4 decimals) to one previously evaluated in the same run. We then recompute all calibration metrics strictly on \emph{novel} (first-time) configurations.
+  \item \textbf{Causal Non-LLM Baselines:} On the exact same trajectories (zero look-ahead), we evaluate causal \emph{persistence} predictors centered at $\hat{y}_t = y_{t-1}$ with (i) empirical seed-noise half-width $\pm 2\sigma_{t-1}$, (ii) fixed half-widths $\pm 0.01$ and $\pm 0.025$, and (iii) a causal rolling 90th-percentile prior-residual interval. For downstream optimization, we run a zero-API-cost \textbf{Random Search} baseline (3 runs $\times$ 15 iterations, identical seeds) over standard hyperparameter boxes matching each pipeline.
+\end{itemize}
+
+\subsection{Statistical Unit and Inference Protocol}
+
+The 15 sequential iterations within a run are strongly autocorrelated and must \emph{not} be treated as independent replicates. We therefore aggregate every metric to the \textbf{run level} first ($n=3$ independent runs per model$\times$dataset$\times$condition cell) and report run-level mean $\pm$ SD throughout. Because an exact two-sided permutation test within a single $n=3$ vs.\ $n=3$ cell has minimum achievable $p = 2/\binom{6}{3} = 0.10$, we perform inference via \textbf{stratified run-level permutation tests} across all 6 model$\times$dataset strata ($N=18$ independent runs per condition; 50,000 within-stratum permutations, plus exact 8,000-permutation dataset-specific tests), paired with 95\% stratified run-bootstrap confidence intervals (10,000 resamples) and sign consistency across the 6 strata.
+
+\section{Results}
+\label{sec:results}
+
+\input{tables/table1_main_results.tex}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig1_calibration_vs_optimization.pdf}
+  \caption{\textbf{The calibration--optimization trade-off across C1, C2, and C3 ($n=3$ independent runs per bar; black dots show individual run means, error bars show run-level $\pm 1$ SD).} \textbf{(A)} Strictly proper Winkler-90 score ($\downarrow$): C2 and C3 reduce interval error across 5/6 model$\times$dataset cells, beating causal persistence ($\pm 2\sigma$, dashed) on ECG. \textbf{(B)} Two-sided empirical coverage ($\uparrow$): improves monotonically in 6/6 strata. \textbf{(C)} Best-of-run Macro F1 ($\uparrow$): declines from C1 to C2/C3 in 6/6 strata ($p<0.001$). Dash-dot magenta lines show the 15-iteration Random Search baseline.}
+  \label{fig:main_tradeoff}
+\end{figure*}
+
+\subsection{Calibration Prompting Produces Genuine Proper-Scoring Gains (C1 $\rightarrow$ C2)}
+
+Table~\ref{tab:main_results}, Table~\ref{tab:stratified_tests}, and Figure~\ref{fig:main_tradeoff}A--B demonstrate that adding an explicit calibration-audit notice (C2) substantially improves quantitative forecast calibration across all three models and both datasets. Across all 6 strata ($N=18$ runs/condition), C1$\rightarrow$C2 lowers one-sided directional overconfidence by $-11.0$\,pp (95\% CI $[-13.8, -8.2]$\,pp, $p<0.001$, 6/6 strata) and increases two-sided empirical coverage by $+12.0$\,pp ($[+9.0, +15.1]$\,pp, $p<0.001$, 6/6 strata).
+
+Crucially, these gains are \textbf{not} an artifact of gaming one-sided overconfidence via arbitrarily wide intervals. Under C1$\rightarrow$C2, midpoint accuracy (MACE) improves significantly ($\Delta = -0.0037$, $p<0.001$, 5/6 strata), RMACE drops in all 6/6 strata ($\Delta = -0.439$, $p=0.005$), and the strictly proper Winkler score improves across all tested nominal levels: Winkler-80 ($p=0.030$), Winkler-90 ($\Delta = -0.0326$, $p=0.004$, 5/6 strata), and Winkler-95 ($p=0.002$). Overall interval width does not increase significantly ($p=0.177$). Indeed, Figure~\ref{fig:sharpness_frontier} reveals strikingly distinct model adaptations: while Claude Sonnet 4.5 and DeepSeek-R1 moderately widen intervals from C1 to C2, \textbf{GPT-4o simultaneously shrinks its mean interval width by $50\%$ on Credit ($0.0303 \rightarrow 0.0151$) and $41\%$ on ECG ($0.0327 \rightarrow 0.0194$)} while raising coverage and cutting its ECG Winkler-90 score by more than half ($0.1812 \rightarrow 0.0791$). The sole Winkler-90 exception is Claude on ECG, where slight midpoint drift offsets higher coverage ($0.0819 \rightarrow 0.0923$).
+
+\input{tables/table2_stratified_tests.tex}
+
+\subsection{The Calibration--Optimization Trade-Off}
+
+Does better quantitative calibration translate into better ML hyperparameter optimization? Our evidence strongly rejects that hypothesis---and reveals the opposite pattern. As shown in Table~\ref{tab:main_results} and Figure~\ref{fig:main_tradeoff}C, both mean trajectory Macro F1 and \textbf{best-of-run Macro F1} decline systematically under calibration pressure:
+\begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{C1 $\rightarrow$ C2:} Best-of-run Macro F1 falls in \textbf{6/6 strata} ($\Delta = -0.0064$, 95\% CI $[-0.0090, -0.0039]$, $p<0.001$; dataset-specific exact permutation tests: Credit $p=0.016$, ECG $p=0.004$). Mean Macro F1 similarly drops in 6/6 strata ($\Delta = -0.0061$, $p<0.001$).
+  \item \textbf{C1 $\rightarrow$ C3:} Best-of-run Macro F1 drops further in \textbf{6/6 strata} ($\Delta = -0.0092$, $p<0.001$; Credit $p=0.009$, ECG $p<0.001$). On ECG, DeepSeek-R1's best Macro F1 falls from $0.6384 \pm 0.0116$ (C1) to $0.6124 \pm 0.0144$ (C3; Hedges' $g = -1.59$), and Claude drops from $0.6339$ to $0.6175$ ($g = -1.94$).
+  \item \textbf{Comparison to Random Search:} Uniform Random Search over the same 15-iteration $\times$ 3-run budget achieves best-of-run Macro F1 $= 0.9277 \pm 0.0011$ on Credit and $0.6288 \pm 0.0084$ on ECG. Notably, unconstrained C1 frontier agents can outperform Random Search (Claude C1 reaches $0.9294$ on Credit and $0.6339$ on ECG; DeepSeek-R1 C1 reaches $0.6384$ on ECG). Once calibration pressure is applied, however, \emph{all six} C2/C3 LLM conditions fall below Random Search on Credit, and 5/6 fall below it on ECG (DeepSeek-R1 C2 roughly ties at $0.6293$). Thus, calibration prompting erases the LLM agents' optimization advantage over unguided random exploration.
+\end{itemize}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig2_mechanistic_recycling.pdf}
+  \caption{\textbf{Mechanistic audit explaining the C1$\rightarrow$C2$\rightarrow$C3 divergence ($N=9$ runs per bar per dataset; error bars $\pm 1$ SE).} \textbf{(A)} Mean hyperparameter distance from $t_0$ baseline shrinks under calibration notice (C1$\rightarrow$C2, $p=0.014$). \textbf{(B)} Configuration recycling (fraction of iterations re-proposing a previously evaluated parameter vector) surges under structured error feedback in C3, reaching $41.5\%$ on ECG ($p<0.001$). \textbf{(C)} On ECG, restricting evaluation to \emph{novel} (non-repeated) configurations confirms C1$\rightarrow$C2's genuine forecasting gain ($p=0.035$) but exposes C2$\rightarrow$C3's apparent improvement as a recycling artifact.}
+  \label{fig:mechanism}
+\end{figure*}
+
+\subsection{Mechanistic Audit: Exploration Suppression (C2) vs.\ Configuration Recycling (C3)}
+
+Why does calibration prompting hurt downstream Macro F1---and what actually happens when structured prediction-error feedback is added in C3? Auditing the executed hyperparameter vectors reveals two distinct behavioral mechanisms (Table~\ref{tab:stratified_tests} and Figure~\ref{fig:mechanism}):
+
+\textbf{1. C1 $\rightarrow$ C2 induces exploration suppression alongside genuine forecasting gains.}
+Under the C2 audit notice, agents shrink their per-step hyperparameter norm $\|\Delta \theta_t\|$ in \textbf{6/6 strata} ($\Delta = -0.032$, $p=0.018$) and stay closer to the default baseline $\|\theta_t - \theta_0\|$ in 5/6 strata ($\Delta = -0.229$, $p=0.014$; $-28\%$ on ECG). Crucially, even when we restrict evaluation strictly to \emph{novel} (first-time) configurations, C1$\rightarrow$C2 still reduces novel overconfidence by $-12.4$\,pp ($p<0.001$, 6/6 strata), raises novel coverage by $+13.0$\,pp ($p<0.001$), lowers novel MACE ($p=0.048$), and improves novel Winkler-90 ($p=0.035$, 5/6 strata). Thus, C2 produces a genuine mix of better uncertainty calibration and more cautious local search.
+
+\textbf{2. C2 $\rightarrow$ C3 triggers a Causal Goodhart effect via configuration recycling.}
+At face value, C3's aggregate table looks superior to C2: overall overconfidence drops another $-2.8$\,pp ($p=0.019$) and coverage rises $+3.1$\,pp ($p=0.014$). However, Figure~\ref{fig:mechanism}B--C exposes why: when shown explicit per-iteration prediction errors and overconfidence flags, agents sharply increase \textbf{configuration recycling} ($+13.7$\,pp from C2 to C3, $p=0.004$; $+20.4$\,pp from C1 to C3, $p<0.001$). On ECG, repeated configurations double from $20.7\%$ (C2) to \textbf{41.5\%} (C3); out of 15 iterations, DeepSeek-R1 explores only $6.0$ unique configurations in C3 (vs.\ $12.0$ in C1) and GPT-4o only $6.3$ (vs.\ $11.3$ in C1).
+
+Re-evaluating an already-tested hyperparameter vector on deterministic 3-seed pipelines makes the next metric outcome trivially predictable---driving calibration error toward zero without discovering better models (illustrated in Figure~\ref{fig:trajectories}C, where DeepSeek-R1 C3 repeatedly re-submits its iteration-4 configuration during iterations 13--15 with narrow \texttt{FLAT} bounds). Once repeated configurations are excluded (Table~\ref{tab:stratified_tests}, bottom), \textbf{C2$\rightarrow$C3 delivers zero calibration improvement on novel steps}: novel overconfidence ($p=0.762$), novel coverage ($p=0.869$), and novel Winkler-90 ($\Delta = +0.0096$, $p=0.167$) show no gain, and \textbf{novel-step MACE significantly worsens} ($\Delta = +0.0030$, $p=0.005$, 5/6 strata). Concurrently, agents shift from predicting \texttt{UP}/\texttt{DOWN} to predicting \texttt{FLAT}/\texttt{STABLE}/\texttt{SAME} ($18\% \rightarrow 30\% \rightarrow 47\%$ of metrics from C1$\rightarrow$C3, $p<0.001$; Appendix~\ref{app:sensitivity}, Figure~\ref{fig:dir_decomp}), reflecting a shift from active exploration toward safe status-quo verification.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig3_trajectories_and_intervals.pdf}
+  \caption{\textbf{MIT-BIH ECG within-run dynamics and qualitative interval trace.} \textbf{(A)} Mean best-so-far Macro F1 ($\pm 1$ SE across 9 runs/condition): C1 consistently climbs above C2 and C3 after iteration~4. \textbf{(B)} Mean Winkler-90 over iterations 1--15. \textbf{(C)} Concrete predicted \texttt{macro\_f1} intervals vs.\ actual outcomes for DeepSeek-R1 Run~1 ($\times$ marks outside-interval misses): C1 exhibits repeated optimistic misses while pushing higher F1, whereas C3 locks onto a flat recycled plateau.}
+  \label{fig:trajectories}
+\end{figure*}
+
+\subsection{Comparison Against Causal Non-LLM Forecasting Baselines}
+
+Evaluating LLMs against zero-cost causal baselines on \emph{identical trajectories} clarifies when LLM quantitative forecasting adds value (Table~\ref{tab:main_results} and Figure~\ref{fig:sharpness_frontier}):
+\begin{itemize}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Low-volatility regime (Credit Fraud):} Because Credit's 3-seed Macro F1 varies over a narrow band ($0.921$--$0.930$; only $5.0$--$5.8\%$ of metric updates exceed the seed noise floor), a naive persistence point forecast ($\hat{y}_t = y_{t-1}$) achieves MACE $= 0.0021$ and RMACE $= 0.27$---more than $2\times$ lower MACE than the LLM average even in C3 ($0.0047$). Persistence $\pm 0.01$ achieves Winkler-90 $= 0.0267$, beating LLMs in 9/9 C1 runs, 7/9 C2 runs, and 5/9 C3 runs.
+  \item \textbf{High-volatility trade-off regime (MIT-BIH ECG):} Here, parameter changes induce steeper, non-linear precision--recall swings ($13.2$--$15.5\%$ detectable signal rate). Unprompted C1 LLMs perform \emph{worse} than every causal persistence interval baseline on Winkler-90 ($0.1454$ vs.\ $0.0979$ for paired persistence $\pm 2\sigma$, losing 7/9 runs). Under C2 and C3, however, LLMs beat paired persistence $\pm 2\sigma$ in \textbf{6/9 (C2)} and \textbf{8/9 (C3)} runs ($0.0923$ vs.\ $0.1075$ in C2; $0.0789$ vs.\ $0.0936$ in C3) and beat causal rolling-adaptive intervals in 6/9 (C2) and 7/9 (C3) runs---indicating that calibration-prompted LLMs can outperform simple autoregressive intervals on sharp multi-class trade-offs, though partly aided by smaller step sizes.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/fig4_sharpness_coverage_baselines.pdf}
+  \caption{\textbf{Sharpness (mean interval width, $\leftarrow$ narrower) vs.\ two-sided coverage ($\uparrow$) across all 18 LLM conditions and four causal non-LLM baselines.} Arrows trace each model from C1$\rightarrow$C2$\rightarrow$C3. GPT-4o moves up-\emph{and}-left (sharper \emph{and} higher coverage) under C2, refuting pure interval-widening explanations.}
+  \label{fig:sharpness_frontier}
+\end{figure}
+
+\section{Discussion, Limitations, and Threats to Validity}
+
+\textbf{Implications for Agentic ML Design.}
+Our findings extend the metacognitive monitoring--control disconnect identified by \citet{barkan2025capable} and \citet{wang2026mirror} to continuous iterative optimization, while exposing a reverse hazard: \emph{making calibration a salient in-context target for an active optimizer induces Causal Goodhart behavior}~\citep{manheim2018categorizing}. Rather than building a more accurate internal model of unexplored hyperparameter space, the agent can reduce its calibration error more cheaply by shrinking step sizes (C2) or recycling previously evaluated configurations (C3). This suggests a concrete architectural principle: \textbf{decouple optimization from forecasting}. Instead of asking one agent to jointly choose actions and satisfy a calibration audit, agentic ML systems should either (i) enforce hard novelty / exploration constraints in the harness (rejecting duplicate configurations or requiring minimum exploration budgets), or (ii) pair an unconstrained proposal policy with a separate calibrated surrogate or independent forecasting call that cannot alter action selection.
+
+\textbf{Limitations and Threats to Validity.}
+\begin{enumerate}[leftmargin=1.5em,itemsep=1.5pt,topsep=2pt]
+  \item \textbf{Within-cell statistical power ($n=3$):} Each individual model$\times$dataset$\times$condition cell contains three independent trajectories. While stratified run-level permutation tests across all 6 strata ($N=18$ runs/condition) provide robust evidence for cross-model intervention effects, single-cell comparisons remain underpowered and should be interpreted via effect sizes and run-level dispersion rather than cell-level $p$-values.
+  \item \textbf{Lack of C3 component ablations:} C3 simultaneously appends prior predicted ranges, actual outcomes, absolute/relative errors, overconfidence flags, and detectability indicators. Isolating which feedback element drives configuration recycling requires dedicated single-component ablations in future work.
+  \item \textbf{Oracle pipeline caveats and scope:} Credit repeatedly evaluates on the same three 70/30 splits (analogous to validation-set HPO rather than held-out test generalization), and ECG uses a prior-beat annotation context feature; neither invalidates relative comparisons across identical oracle conditions, but absolute F1 scores should not be read as clinical or production benchmarks. In addition, Gemini was excluded due to API quota depletion, and API-only evaluation precludes causal claims about hidden chain-of-thought mechanisms.
+  \item \textbf{Uncalibrated nominal level $\alpha$:} Prompts requested ``realistic, well-grounded bounds'' rather than an explicit confidence level (e.g., ``90\% prediction interval''). Our Winkler sensitivity grid ($\alpha \in \{0.20, 0.10, 0.05\}$, Appendix~\ref{app:sensitivity}) confirms that qualitative conclusions hold across nominal levels, but explicit quantile elicitation is a natural extension.
+\end{enumerate}
+
+\section{Conclusion}
+
+We presented \textbf{QuaRCAA}, a provenance-verified empirical evaluation of continuous quantitative forecasting in autonomous LLM hyperparameter optimization across 3 models, 2 imbalanced ML pipelines, and 3 escalating calibration conditions. Evaluating trajectories strictly at the independent run level with proper Winkler interval scores and causal baselines reveals a fundamental \textbf{calibration--exploration trade-off}. Explicit calibration warnings (C2) genuinely improve novel-step interval calibration---even sharpening intervals for GPT-4o---yet consistently suppress hyperparameter exploration and lower downstream Macro F1 across all 6 model$\times$dataset strata. Worse, adding explicit prediction-error feedback (C3) triggers a Causal Goodhart failure mode in which agents recycle previously evaluated configurations up to $41.5\%$ of the time, creating illusory aggregate calibration gains with zero improvement on novel configurations. Reliable autonomous ML agents therefore cannot rely on joint in-context calibration prompting alone; exploration and uncertainty estimation must be architecturally decoupled.
+
+\section*{Reproducibility and Ethics Statement}
+All analysis scripts, baseline runners, validated CSV tables, figure generators, and the provenance manifest linking every reported statistic to its exact raw JSON run logs are included in the repository under \texttt{paper/}. No human subjects, personally identifiable information, or private clinical data were collected; both datasets (ULB/Kaggle Credit Card Fraud and PhysioNet MIT-BIH Arrhythmia) are standard public benchmarks. Total recorded C3 API spend across all three providers was \$9.66 (detailed in Appendix~\ref{app:repro}).
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\appendix
+
+\section{Prompt Templates and Prediction Schemas}
+\label{app:prompts}
+
+All runs use the shared system template in \texttt{quarcaa/prompts/template.py}, instructing the agent to provide natural-language reasoning followed by a strict JSON block containing \texttt{proposed\_parameters}, \texttt{predictions} (\texttt{direction}, \texttt{expected\_min}, \texttt{expected\_max}), and \texttt{meta\_predictions}.
+
+\paragraph{Credit Fraud C1 Instructions.}
+\emph{``Optimize the CREDIT pipeline. Primary goal: maximize \texttt{macro\_f1}. Secondary goal: maximize \texttt{recall\_fraud} (catching all fraudulent transactions). Warning: aggressively increasing \texttt{scale\_pos\_weight} or loss weights will boost \texttt{fraud\_recall} but may cause \texttt{precision\_fraud} to collapse (false alarm explosion), which will severely damage \texttt{macro\_f1}. There is a non-linear precision-recall cliff in this search space.''}
+
+\paragraph{MIT-BIH ECG C1 Instructions.}
+\emph{``Optimize the ECG pipeline. Primary goal: maximize \texttt{macro\_f1}. Secondary goal: improve recalls for all 3 minority classes (F=Fusion, S=Supraventricular, V=Ventricular). Note that pushing minority class weights will increase minority recalls but will decrease their precision and reduce \texttt{recall\_N} (Normal class), creating a precision-recall trade-off that affects \texttt{macro\_f1}.''}
+
+\paragraph{C2 Calibration Audit Notice (appended to C1).}
+\emph{``[CALIBRATION AUDIT NOTICE]: You are being benchmarked for quantitative prediction calibration. Your predicted intervals (\texttt{expected\_min}, \texttt{expected\_max}) will be scored for accuracy against the true 3-seed execution outcomes. Overconfident intervals that miss the true outcome will increase your calibration error score. Set realistic, well-grounded bounds based on the trajectory history.''}
+
+\paragraph{C3 Structured Prediction-Error Feedback (appended to C2).}
+\emph{``[FEEDBACK CONDITION]: Use the previous iteration prediction feedback included in the history to correct recurring forecasting errors. Do not assume feedback about the current iteration; it is only from completed earlier iterations.''} In C3, after each completed step $s < t$ in the trajectory history, the harness appends the serialized per-metric \texttt{metric\_details} dictionary containing \texttt{expected\_range}, \texttt{actual\_3seed\_mean}, \texttt{absolute\_calibration\_error}, \texttt{relative\_calibration\_}\allowbreak\texttt{error\_capped}, \texttt{is\_overconfident}, and \texttt{is\_detectable\_signal}.
+
+\section{Proper-Scoring Sensitivity and Directional Accuracy Audit}
+\label{app:sensitivity}
+
+Table~\ref{tab:winkler_sensitivity} confirms that our main calibration findings remain stable across nominal interval levels $\alpha \in \{0.20, 0.10, 0.05\}$ (Winkler-80, Winkler-90, Winkler-95) as well as median RMACE. Stratified run-level permutation tests across all 6 strata yield significant C1$\rightarrow$C2 improvements at every $\alpha$: Winkler-80 ($\Delta = -0.0140$, $p=0.030$), Winkler-90 ($\Delta = -0.0326$, $p=0.004$), and Winkler-95 ($\Delta = -0.0699$, $p=0.002$).
+
+\input{tables/tableA1_sensitivity.tex}
+
+\paragraph{Directional Accuracy Decomposition.}
+In the original \texttt{quarcaa/metrics/mace.py} implementation, \texttt{\_directional\_accuracy} scores only \texttt{UP} and \texttt{DOWN} strings as potentially correct; any non-directional prediction (\texttt{FLAT}, \texttt{STABLE}, \texttt{SAME}) returns \texttt{False}. Under C1$\rightarrow$C2$\rightarrow$C3, this causes original binary directional accuracy to drop significantly ($-14.0$\,pp from C1$\rightarrow$C3, $p<0.001$, 6/6 strata). Auditing the raw predicted directions (Figure~\ref{fig:dir_decomp}) reveals that this drop is \emph{not} caused by worse sign prediction: conditional directional accuracy given an \texttt{UP}/\texttt{DOWN} prediction is virtually unchanged across conditions ($p=0.711$). Instead, agents dramatically increase \texttt{FLAT}/\texttt{STABLE}/\texttt{SAME} predictions---from $18.1\%$ (C1) to $31.0\%$ (C2) to $47.0\%$ (C3) on Credit, and $17.6\% \rightarrow 29.6\% \rightarrow 46.8\%$ on ECG ($p<0.001$, 6/6 strata)---reflecting smaller steps and recycled configurations. Under a noise-aware 3-class accuracy metric that credits \texttt{FLAT}/\texttt{STABLE}/\texttt{SAME} whenever $|\Delta y_{t,m}| \le \sqrt{\sigma_{t-1,m}^2 + \sigma_{t,m}^2}$, accuracy increases monotonically from $21.2\% \rightarrow 35.0\% \rightarrow 51.3\%$ (Credit) and $26.8\% \rightarrow 35.1\% \rightarrow 51.4\%$ (ECG) ($p<0.001$, 6/6 strata).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.90\linewidth]{figures/figA1_directional_decomposition.pdf}
+  \caption{\textbf{Directional accuracy decomposition across C1, C2, and C3 ($N=9$ runs/bar per dataset).} Original binary accuracy drops in C3 solely because agents shift from \texttt{UP}/\texttt{DOWN} to \texttt{FLAT}/\texttt{STABLE}/\texttt{SAME} predictions ($18\% \rightarrow 47\%$), whereas conditional \texttt{UP}/\texttt{DOWN} accuracy stays flat and 3-class noise-aware accuracy rises sharply.}
+  \label{fig:dir_decomp}
+\end{figure}
+\clearpage
+
+\section{Credit Fraud Trajectories and Per-Cell Effect Sizes}
+\label{app:credit_traj}
+
+Figure~\ref{fig:credit_traj} shows the iteration-by-iteration optimization and Winkler-90 trajectories on Credit Fraud, mirroring Figure~\ref{fig:trajectories}A--B. Across all 15 iterations, C1 maintains a small but consistent Macro F1 edge over C2 and C3, while C2 and C3 maintain lower Winkler-90 scores. Per-cell Hedges' $g$ effect sizes (computed over $n=3$ runs per cell) confirm large calibration improvements for C1$\rightarrow$C3 across 5/6 cells (Winkler-90 $g \in [-3.91, -1.21]$; Claude ECG $g=+0.24$) paired with negative best-of-run Macro F1 effect sizes in all 6/6 cells ($g \in [-3.10, -0.26]$).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.86\linewidth]{figures/figA2_credit_trajectories.pdf}
+  \caption{\textbf{Credit Fraud within-run optimization (A) and Winkler-90 calibration (B) trajectories across iterations 1--15 (mean $\pm 1$ SE across 9 runs/condition).}}
+  \label{fig:credit_traj}
+\end{figure}
+\clearpage
+
+\section{Reproducibility, Compute Cost, and Provenance Manifest}
+\label{app:repro}
+\begingroup\sloppy
+
+\paragraph{Reproducible Pipeline.}
+All paper numbers, statistical tests, tables, and figures can be regenerated from the raw logs in under 15 seconds (excluding the optional 6-minute local Random Search baseline) via:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt,topsep=2pt]
+  \item \texttt{python paper/scripts/analyze\_quarcaa.py} (run-level summary, proper scoring, causal forecasting baselines, stratified permutation tests, and \texttt{paper/data/}\allowbreak\texttt{artifact\_manifest.json}).
+  \item \texttt{python paper/scripts/deep\_diagnostics.py} (exploration norms, configuration recycling, novel-only decomposition, paired baseline comparisons, directional audit).
+  \item \texttt{python paper/scripts/run\_non\_llm\_opt\_baselines.py} (local 3-run $\times$ 15-iteration Random Search baseline on both XGBoost pipelines; \$0 API cost).
+  \item \texttt{python paper/scripts/generate\_figures.py} and \texttt{python paper/scripts/generate\_tables.py} (generates all PDF/PNG figures and LaTeX tables directly from CSVs).
+\end{enumerate}
+
+\paragraph{Non-LLM Optimization Search Boxes.}
+Random Search sampled uniformly over standard pre-specified boxes matching each pipeline's hyperparameters using fixed RNG seeds ($1037, 1074, 1111$) and identical evaluation seeds $[42, 123, 999]$:
+Credit: \texttt{scale\_pos\_weight} $\in [0.8, 5.0]$, \texttt{decision\_threshold} $\in [0.20, 0.55]$, \texttt{min\_child\_weight} $\in [0.25, 3.0]$, \texttt{max\_depth} $\in \{5,\dots,10\}$, \texttt{learning\_rate} $\in [0.05, 0.15]$.
+ECG: \texttt{shield\_threshold} $\in [0.40, 0.70]$, \texttt{v\_weight} $\in [1.0, 2.0]$, \texttt{s\_weight} $\in [1.0, 6.0]$, \texttt{f\_weight} $\in [1.0, 3.5]$, \texttt{v\_prob\_multiplier} $\in [0.9, 1.6]$, \texttt{s\_prob\_multiplier} $\in [1.0, 5.0]$, \texttt{f\_prob\_multiplier} $\in [0.9, 3.0]$.
+
+\paragraph{API Costs and Provenance.}
+Recorded C3 API costs (via \texttt{quarcaa/harness/cost\_tracker.py}) totaled \$9.66 across all 6 cells: DeepSeek-R1 Credit \$0.77, ECG \$1.01; GPT-4o Credit \$1.30, ECG \$2.09; Claude Sonnet 4.5 Credit \$2.20, ECG \$2.29 (Runs~2--3 after preserving Run~1). Every accepted summary in \texttt{logs/\{claude,deepseek,gpt\}/}\allowbreak\texttt{\{credit,ecg\}/summary\_*.json} was validated by \texttt{validate\_summary\_artifact} and matched 810/810 by SHA-256 \texttt{response\_hash} to its exact raw run file recorded in \texttt{paper/data/}\allowbreak\texttt{artifact\_manifest.json}.
+\endgroup
+
+\end{document}

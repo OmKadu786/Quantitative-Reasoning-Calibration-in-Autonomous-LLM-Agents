@@ -1,0 +1,34 @@
+\begin{table*}[t]
+\centering
+\caption{\textbf{Proper-scoring sensitivity across nominal levels $\alpha \in \{0.20, 0.10, 0.05\}$ (80\%, 90\%, 95\% Winkler scores), interval width (sharpness), and median RMACE ($n=3$ runs per condition).} Lower is better for Winkler scores and Median RMACE.}
+\label{tab:winkler_sensitivity}
+\setlength{\tabcolsep}{5pt}
+\scriptsize
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Model} & \textbf{Cond.} & \textbf{Width} & \textbf{Med. RMACE} ($\downarrow$) & \textbf{Winkler-80} ($\downarrow$) & \textbf{Winkler-90} ($\downarrow$) & \textbf{Winkler-95} ($\downarrow$) \\
+\midrule
+\multicolumn{7}{l}{\textit{\textbf{Credit Fraud}}} \\
+Claude 4.5 & C1 & 0.0082 $\pm$ 0.0011 & 0.54 $\pm$ 0.03 & 0.0263 $\pm$ 0.0023 & 0.0444 $\pm$ 0.0039 & 0.0806 $\pm$ 0.0071 \\
+ & C2 & 0.0150 $\pm$ 0.0007 & 0.55 $\pm$ 0.04 & 0.0271 $\pm$ 0.0044 & 0.0393 $\pm$ 0.0089 & 0.0635 $\pm$ 0.0180 \\
+ & C3 & 0.0216 $\pm$ 0.0016 & 0.70 $\pm$ 0.08 & 0.0279 $\pm$ 0.0019 & 0.0343 $\pm$ 0.0022 & 0.0470 $\pm$ 0.0028 \\
+DeepSeek-R1 & C1 & 0.0234 $\pm$ 0.0017 & 1.65 $\pm$ 0.30 & 0.0359 $\pm$ 0.0092 & 0.0485 $\pm$ 0.0168 & 0.0736 $\pm$ 0.0321 \\
+ & C2 & 0.0319 $\pm$ 0.0008 & 0.92 $\pm$ 0.05 & 0.0336 $\pm$ 0.0028 & 0.0352 $\pm$ 0.0048 & 0.0385 $\pm$ 0.0088 \\
+ & C3 & 0.0276 $\pm$ 0.0065 & 0.93 $\pm$ 0.44 & 0.0286 $\pm$ 0.0060 & 0.0296 $\pm$ 0.0055 & 0.0316 $\pm$ 0.0046 \\
+GPT-4o & C1 & 0.0303 $\pm$ 0.0083 & 3.01 $\pm$ 1.03 & 0.0354 $\pm$ 0.0077 & 0.0406 $\pm$ 0.0071 & 0.0509 $\pm$ 0.0060 \\
+ & C2 & 0.0151 $\pm$ 0.0085 & 1.69 $\pm$ 0.40 & 0.0188 $\pm$ 0.0085 & 0.0224 $\pm$ 0.0086 & 0.0298 $\pm$ 0.0087 \\
+ & C3 & 0.0146 $\pm$ 0.0004 & 1.25 $\pm$ 0.17 & 0.0188 $\pm$ 0.0020 & 0.0230 $\pm$ 0.0036 & 0.0314 $\pm$ 0.0068 \\
+\midrule
+\multicolumn{7}{l}{\textit{\textbf{MIT-BIH ECG}}} \\
+Claude 4.5 & C1 & 0.0188 $\pm$ 0.0024 & 0.74 $\pm$ 0.16 & 0.0503 $\pm$ 0.0278 & 0.0819 $\pm$ 0.0531 & 0.1451 $\pm$ 0.1039 \\
+ & C2 & 0.0299 $\pm$ 0.0057 & 0.77 $\pm$ 0.25 & 0.0611 $\pm$ 0.0039 & 0.0923 $\pm$ 0.0060 & 0.1547 $\pm$ 0.0137 \\
+ & C3 & 0.0387 $\pm$ 0.0024 & 0.84 $\pm$ 0.12 & 0.0663 $\pm$ 0.0085 & 0.0939 $\pm$ 0.0157 & 0.1491 $\pm$ 0.0304 \\
+DeepSeek-R1 & C1 & 0.0363 $\pm$ 0.0011 & 1.41 $\pm$ 0.14 & 0.1046 $\pm$ 0.0116 & 0.1730 $\pm$ 0.0242 & 0.3098 $\pm$ 0.0493 \\
+ & C2 & 0.0662 $\pm$ 0.0129 & 1.03 $\pm$ 0.21 & 0.0860 $\pm$ 0.0170 & 0.1057 $\pm$ 0.0230 & 0.1452 $\pm$ 0.0370 \\
+ & C3 & 0.0439 $\pm$ 0.0023 & 0.54 $\pm$ 0.09 & 0.0556 $\pm$ 0.0105 & 0.0673 $\pm$ 0.0189 & 0.0906 $\pm$ 0.0357 \\
+GPT-4o & C1 & 0.0327 $\pm$ 0.0065 & 1.83 $\pm$ 0.67 & 0.1070 $\pm$ 0.0478 & 0.1812 $\pm$ 0.0891 & 0.3298 $\pm$ 0.1717 \\
+ & C2 & 0.0194 $\pm$ 0.0032 & 1.82 $\pm$ 0.29 & 0.0492 $\pm$ 0.0099 & 0.0791 $\pm$ 0.0176 & 0.1388 $\pm$ 0.0331 \\
+ & C3 & 0.0220 $\pm$ 0.0010 & 1.75 $\pm$ 0.29 & 0.0487 $\pm$ 0.0019 & 0.0754 $\pm$ 0.0043 & 0.1288 $\pm$ 0.0092 \\
+\bottomrule
+\end{tabular}
+\end{table*}

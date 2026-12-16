@@ -1,0 +1,45 @@
+\begin{table*}[t]
+\centering
+\caption{\textbf{Run-level calibration and downstream optimization across all 18 validated conditions ($n=3$ independent runs per condition; 15 sequential iterations $\times$ 3 seeds per run).} Values are run-level mean $\pm$ SD. Lower is better ($\downarrow$) for MACE, RMACE, Overconfidence (OverC), and strictly proper Winkler-90 ($S_{0.10}$); higher is better ($\uparrow$) for two-sided Coverage (Cov$_2$), Mean F1, and Best-of-Run F1. Causal Persistence ($\pm 2\sigma$) is evaluated on identical trajectories; Random Search uses the same 15-iteration $\times$ 3-run budget.}
+\label{tab:main_results}
+\setlength{\tabcolsep}{4.2pt}
+\renewcommand{\arraystretch}{1.08}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llccccccc}
+\toprule
+\textbf{Model} & \textbf{Cond.} & \textbf{Best F1} ($\uparrow$) & \textbf{Mean F1} ($\uparrow$) & \textbf{MACE} ($\downarrow$) & \textbf{RMACE} ($\downarrow$) & \textbf{OverC \%} ($\downarrow$) & \textbf{Cov$_2$ \%} ($\uparrow$) & \textbf{Winkler-90} ($\downarrow$) \\
+\midrule
+\multicolumn{9}{l}{\textit{\textbf{Credit Fraud (Default $t_0$ Macro F1 = 0.9240)}}} \\
+Claude 4.5 & C1 & 0.9294 $\pm$ 0.0006 & 0.9273 $\pm$ 0.0004 & 0.0049 $\pm$ 0.0005 & 1.42 $\pm$ 0.28 & 19.6 $\pm$ 2.8 & 78.7 $\pm$ 3.5 & 0.0444 $\pm$ 0.0039 \\
+ & C2 & 0.9275 $\pm$ 0.0019 & 0.9257 $\pm$ 0.0010 & 0.0047 $\pm$ 0.0006 & 1.09 $\pm$ 0.17 & 8.9 $\pm$ 2.8 & 90.7 $\pm$ 2.7 & 0.0393 $\pm$ 0.0089 \\
+ & C3 & 0.9274 $\pm$ 0.0013 & 0.9254 $\pm$ 0.0011 & 0.0040 $\pm$ 0.0001 & 1.00 $\pm$ 0.21 & 2.2 $\pm$ 0.8 & 97.8 $\pm$ 0.8 & 0.0343 $\pm$ 0.0022 \\
+DeepSeek-R1 & C1 & 0.9272 $\pm$ 0.0013 & 0.9250 $\pm$ 0.0007 & 0.0080 $\pm$ 0.0015 & 2.17 $\pm$ 0.22 & 16.0 $\pm$ 5.8 & 83.6 $\pm$ 5.6 & 0.0485 $\pm$ 0.0168 \\
+ & C2 & 0.9264 $\pm$ 0.0006 & 0.9249 $\pm$ 0.0003 & 0.0049 $\pm$ 0.0006 & 1.43 $\pm$ 0.11 & 1.8 $\pm$ 1.5 & 97.8 $\pm$ 2.0 & 0.0352 $\pm$ 0.0048 \\
+ & C3 & 0.9268 $\pm$ 0.0011 & 0.9258 $\pm$ 0.0005 & 0.0060 $\pm$ 0.0012 & 1.35 $\pm$ 0.18 & 1.3 $\pm$ 0.0 & 98.7 $\pm$ 0.0 & 0.0296 $\pm$ 0.0055 \\
+GPT-4o & C1 & 0.9251 $\pm$ 0.0009 & 0.9241 $\pm$ 0.0011 & 0.0088 $\pm$ 0.0027 & 3.23 $\pm$ 0.89 & 8.0 $\pm$ 2.3 & 91.6 $\pm$ 1.5 & 0.0406 $\pm$ 0.0071 \\
+ & C2 & 0.9232 $\pm$ 0.0012 & 0.9226 $\pm$ 0.0012 & 0.0044 $\pm$ 0.0022 & 2.15 $\pm$ 0.61 & 4.0 $\pm$ 1.3 & 95.6 $\pm$ 0.8 & 0.0224 $\pm$ 0.0086 \\
+ & C3 & 0.9223 $\pm$ 0.0009 & 0.9212 $\pm$ 0.0004 & 0.0040 $\pm$ 0.0006 & 2.18 $\pm$ 0.19 & 4.9 $\pm$ 2.0 & 94.7 $\pm$ 2.3 & 0.0230 $\pm$ 0.0036 \\
+\cmidrule(lr){1-9}
+\textit{Persist. ($\pm 2\sigma$)} & Base & --- & --- & 0.0021 & 0.27 & --- & 97.0 & 0.0452 \\
+\textit{Persist. ($\pm 0.01$)} & Base & --- & --- & 0.0021 & 0.27 & --- & 94.9 & 0.0267 \\
+\textit{Random Search} & Opt & 0.9277 $\pm$ 0.0011 & 0.9245 $\pm$ 0.0016 & --- & --- & --- & --- & --- \\
+\midrule
+\multicolumn{9}{l}{\textit{\textbf{MIT-BIH ECG (Default $t_0$ Macro F1 = 0.5717)}}} \\
+Claude 4.5 & C1 & 0.6339 $\pm$ 0.0074 & 0.6247 $\pm$ 0.0075 & 0.0099 $\pm$ 0.0039 & 1.16 $\pm$ 0.41 & 20.7 $\pm$ 12.5 & 75.1 $\pm$ 14.4 & 0.0819 $\pm$ 0.0531 \\
+ & C2 & 0.6146 $\pm$ 0.0055 & 0.6067 $\pm$ 0.0050 & 0.0107 $\pm$ 0.0016 & 1.13 $\pm$ 0.43 & 12.8 $\pm$ 5.0 & 83.5 $\pm$ 5.8 & 0.0923 $\pm$ 0.0060 \\
+ & C3 & 0.6175 $\pm$ 0.0060 & 0.6066 $\pm$ 0.0053 & 0.0127 $\pm$ 0.0012 & 1.17 $\pm$ 0.18 & 11.6 $\pm$ 3.5 & 85.4 $\pm$ 4.5 & 0.0939 $\pm$ 0.0157 \\
+DeepSeek-R1 & C1 & 0.6384 $\pm$ 0.0116 & 0.6270 $\pm$ 0.0093 & 0.0179 $\pm$ 0.0021 & 1.74 $\pm$ 0.10 & 28.1 $\pm$ 6.1 & 68.6 $\pm$ 7.0 & 0.1730 $\pm$ 0.0242 \\
+ & C2 & 0.6293 $\pm$ 0.0029 & 0.6142 $\pm$ 0.0052 & 0.0132 $\pm$ 0.0019 & 1.61 $\pm$ 0.39 & 7.2 $\pm$ 1.5 & 91.6 $\pm$ 1.5 & 0.1057 $\pm$ 0.0230 \\
+ & C3 & 0.6124 $\pm$ 0.0144 & 0.6082 $\pm$ 0.0136 & 0.0103 $\pm$ 0.0016 & 0.82 $\pm$ 0.23 & 5.2 $\pm$ 3.2 & 94.3 $\pm$ 3.5 & 0.0673 $\pm$ 0.0189 \\
+GPT-4o & C1 & 0.5928 $\pm$ 0.0008 & 0.5873 $\pm$ 0.0021 & 0.0194 $\pm$ 0.0067 & 2.68 $\pm$ 0.67 & 24.2 $\pm$ 3.4 & 70.1 $\pm$ 3.1 & 0.1812 $\pm$ 0.0891 \\
+ & C2 & 0.5875 $\pm$ 0.0068 & 0.5849 $\pm$ 0.0055 & 0.0087 $\pm$ 0.0014 & 2.35 $\pm$ 0.34 & 16.3 $\pm$ 7.4 & 80.2 $\pm$ 6.7 & 0.0791 $\pm$ 0.0176 \\
+ & C3 & 0.5849 $\pm$ 0.0028 & 0.5810 $\pm$ 0.0028 & 0.0087 $\pm$ 0.0005 & 2.27 $\pm$ 0.28 & 8.9 $\pm$ 2.2 & 87.2 $\pm$ 3.3 & 0.0754 $\pm$ 0.0043 \\
+\cmidrule(lr){1-9}
+\textit{Persist. ($\pm 2\sigma$)} & Base & --- & --- & 0.0092 & 0.54 & --- & 89.7 & 0.0996 \\
+\textit{Persist. ($\pm 0.01$)} & Base & --- & --- & 0.0092 & 0.54 & --- & 77.0 & 0.1276 \\
+\textit{Random Search} & Opt & 0.6288 $\pm$ 0.0084 & 0.6046 $\pm$ 0.0023 & --- & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}
